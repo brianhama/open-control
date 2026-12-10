@@ -1,2 +1,0 @@
-
-//# sourceMappingURL=programmingConvenience.js.map
