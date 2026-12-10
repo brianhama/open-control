@@ -1,0 +1,116 @@
+<title>Zserver Node Health</title>
+
+<* layout('layout') *>
+
+    <style type="text/css">
+        .orange-fade {
+            background-color: #AD310B;
+            -webkit-transition: background-color 2000ms linear;
+            -moz-transition: background-color 2000ms linear;
+            -o-transition: background-color 2000ms linear;
+            -ms-transition: background-color 2000ms linear;
+            transition: background-color 2000ms linear;
+        }
+    </style>
+
+    <script type="text/javascript">
+        var tmpRow;
+        function updateStats(msg) {
+            /*
+            1. loop through the first item and add the header row
+            2. loop through items and add entries per item.
+            */
+            var table = document.getElementById('statsTable');
+            let row = document.getElementById('header');
+            //draw headers
+            if (!row) {
+                row = table.insertRow(0);
+                $(row).css("background-color", "grey");
+                let tdVal =row.insertCell(0);
+                if(msg.nodeHealth[0]) {
+                    tdVal.innerHTML = "EUID";
+                    row.id = 'header';
+                    tmpRow = msg.nodeHealth[0].healthItem;
+                    for (var i=0;i<tmpRow.length;i++) {
+                        let nhi=tmpRow[i];
+                        let tdVal = row.insertCell(-1);
+                        tdVal.innerHTML = nhi.name_.replace("."," ").replace(/_/g, " ");
+                    }
+                }
+            }
+            for (var nrow of msg.nodeHealth) {
+                let id = nrow.id;
+                let nhis = nrow.healthItem;
+                let row = document.getElementById('header_' + id);
+                if (!row) {
+                    row = table.insertRow(-1);
+                    row.id = 'header_' + id;
+                    let tdVal = row.insertCell(-1);
+                    tdVal.setAttribute('id', 'header_' + id);
+                    tdVal.innerHTML = id;
+                    for (var i=0;i<tmpRow.length;i++) {
+                        let nhi=tmpRow[i];
+                        let tdVal = row.insertCell(-1);
+                        tdVal.setAttribute('id', 'tdVal_' + id + nhi.name_);
+                    }
+                }
+                for (let nhi of nhis) {
+                    let tdVal = document.getElementById('tdVal_' + id + nhi.name_);
+
+                    if (tdVal) {
+                        if (tdVal.innerHTML!="" && tdVal.innerHTML != nhi.value_) {
+                            $(tdVal).toggleClass("orange-fade").fadeOut(10000, function () { $(this).toggleClass("orange-fade").fadeIn(0) })
+                        }
+                        tdVal.innerHTML = nhi.value_;
+                    } 
+                }
+            }
+        }
+
+        var stopSubs = null;
+
+        control4API.once('connect', function () {
+            subscribe();
+        });
+
+        function getZservers() {
+            return new Promise(function (resolve, reject) {
+                control4API.call({
+                    path: '/api/v1/zigbee',
+                    type: "GET",
+                    callback: function (msg) {
+                        resolve(msg);
+                    },
+                    error: function (e) {
+                        log(e);
+                    }
+                })
+            })
+        }
+
+        function subscribe() {
+
+            getZservers().then(function (zservers) {
+
+                for (zserver of zservers) {
+                    if(zserver.foundRunningZserver==true) {
+                        let stopSub = control4API.subscribe({
+                            path: '/api/v1/zigbee/' + zserver.id + '/node_health',
+                            type: "GET",
+                            data:<*-JSON.stringify(query)*>,
+                            callback: function (msg, initial) {
+                                updateStats(msg);
+                            }
+                        })
+                    }
+                }
+            })
+        }
+
+
+    </script>
+
+    <body>
+        <table id="statsTable">
+        </table>
+    </body>

@@ -1,0 +1,5 @@
+#!/bin/sh
+# Foreground service entry point: the service manager owns restart and logging.
+set -eu
+BROKER_SOURCE_DIR=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)
+exec "${BROKER_NODE:-node}" "$BROKER_SOURCE_DIR/server.mjs" "$@"

@@ -1,0 +1,280 @@
+{
+  "target": "Control4 3.3.3.660628-res i386",
+  "plugin_sha256": "b864873ccd8fe66c6149403912497fd3fb9d7608d3b4cf33a4d22ecb45ddab63",
+  "function_rva": "0x1be9a0",
+  "method": "Original pure Lua-to-JsonCpp encoder, original Lua 5.1.5, synthetic inputs; no driver object or host API substitutes.",
+  "cases": [
+    {
+      "name": "string",
+      "expression": "'Bar'",
+      "formatted": false,
+      "encode_arrays": false,
+      "symmetric": false,
+      "expected": "{\":string:\":\"Bar\"}"
+    },
+    {
+      "name": "number",
+      "expression": "42",
+      "formatted": false,
+      "encode_arrays": false,
+      "symmetric": false,
+      "expected": "{\":number:\":42}"
+    },
+    {
+      "name": "bool",
+      "expression": "false",
+      "formatted": false,
+      "encode_arrays": false,
+      "symmetric": false,
+      "expected": "{\":boolean:\":false}"
+    },
+    {
+      "name": "map",
+      "expression": "{a='x',b=42}",
+      "formatted": false,
+      "encode_arrays": false,
+      "symmetric": false,
+      "expected": "{\"a\":\"x\",\"b\":42}"
+    },
+    {
+      "name": "formatted",
+      "expression": "{a='x',b=42}",
+      "formatted": true,
+      "encode_arrays": false,
+      "symmetric": false,
+      "expected": "{\n   \"a\" : \"x\",\n   \"b\" : 42\n}"
+    },
+    {
+      "name": "array_default",
+      "expression": "{'one','two'}",
+      "formatted": false,
+      "encode_arrays": false,
+      "symmetric": false,
+      "expected": "{\"1\":\"one\",\"2\":\"two\"}"
+    },
+    {
+      "name": "array",
+      "expression": "{'one','two'}",
+      "formatted": false,
+      "encode_arrays": true,
+      "symmetric": false,
+      "expected": "[\"one\",\"two\"]"
+    },
+    {
+      "name": "symmetric",
+      "expression": "{[2]='two'}",
+      "formatted": false,
+      "encode_arrays": false,
+      "symmetric": true,
+      "expected": "{\":index:2\":\"two\"}"
+    },
+    {
+      "name": "sparse_array",
+      "expression": "{[2]='two',[4]='four'}",
+      "formatted": false,
+      "encode_arrays": true,
+      "symmetric": false,
+      "expected": "[\"two\",\"four\"]"
+    },
+    {
+      "name": "empty",
+      "expression": "{}",
+      "formatted": false,
+      "encode_arrays": false,
+      "symmetric": false,
+      "expected": "{}"
+    },
+    {
+      "name": "null",
+      "expression": "{x=nullValue}",
+      "formatted": false,
+      "encode_arrays": false,
+      "symmetric": false,
+      "expected": "{\"x\":null}"
+    },
+    {
+      "name": "empty_array",
+      "expression": "{}",
+      "formatted": false,
+      "encode_arrays": true,
+      "symmetric": false,
+      "expected": "{}"
+    },
+    {
+      "name": "fraction",
+      "expression": "3.125",
+      "formatted": false,
+      "encode_arrays": false,
+      "symmetric": false,
+      "expected": "{\":number:\":3.125}"
+    },
+    {
+      "name": "escaped",
+      "expression": "{x='line\\nquote\"slash/'}",
+      "formatted": false,
+      "encode_arrays": false,
+      "symmetric": false,
+      "expected": "{\"x\":\"line\\nquote\\\"slash/\"}"
+    },
+    {
+      "name": "array_formatted",
+      "expression": "{'one','two'}",
+      "formatted": true,
+      "encode_arrays": true,
+      "symmetric": false,
+      "expected": "[\n   \"one\",\n   \"two\"\n]"
+    },
+    {
+      "name": "nested_formatted",
+      "expression": "{a={x=1},b={'one','two'}}",
+      "formatted": true,
+      "encode_arrays": true,
+      "symmetric": false,
+      "expected": "{\n   \"a\" : \n   {\n      \"x\" : 1\n   },\n   \"b\" : \n   [\n      \"one\",\n      \"two\"\n   ]\n}"
+    },
+    {
+      "name": "object_array_formatted",
+      "expression": "{{a=1},{b=2}}",
+      "formatted": true,
+      "encode_arrays": true,
+      "symmetric": false,
+      "expected": "[\n   {\n      \"a\" : 1\n   },\n   {\n      \"b\" : 2\n   }\n]"
+    },
+    {
+      "name": "tenth",
+      "expression": "0.1",
+      "formatted": false,
+      "encode_arrays": false,
+      "symmetric": false,
+      "expected": "{\":number:\":0.10000000000000001}"
+    },
+    {
+      "name": "third",
+      "expression": "1/3",
+      "formatted": false,
+      "encode_arrays": false,
+      "symmetric": false,
+      "expected": "{\":number:\":0.33333333333333331}"
+    },
+    {
+      "name": "pi",
+      "expression": "3.141592653589793",
+      "formatted": false,
+      "encode_arrays": false,
+      "symmetric": false,
+      "expected": "{\":number:\":3.1415926535897931}"
+    },
+    {
+      "name": "large",
+      "expression": "1e20",
+      "formatted": false,
+      "encode_arrays": false,
+      "symmetric": false,
+      "expected": "{\":number:\":0}"
+    },
+    {
+      "name": "tiny",
+      "expression": "1e-10",
+      "formatted": false,
+      "encode_arrays": false,
+      "symmetric": false,
+      "expected": "{\":number:\":1e-10}"
+    },
+    {
+      "name": "unicode",
+      "expression": "{x='\u00e9\u65e5'}",
+      "formatted": false,
+      "encode_arrays": false,
+      "symmetric": false,
+      "expected": "{\"x\":\"\\u00e9\\u65e5\"}"
+    },
+    {
+      "name": "unicode_pair",
+      "expression": "{x='\ud83d\ude00'}",
+      "formatted": false,
+      "encode_arrays": false,
+      "symmetric": false,
+      "expected": "{\"x\":\"\\ud83d\\ude00\"}"
+    },
+    {
+      "name": "small_scientific",
+      "expression": "1e-5",
+      "formatted": false,
+      "encode_arrays": false,
+      "symmetric": false,
+      "expected": "{\":number:\":1.0000000000000001e-05}"
+    },
+    {
+      "name": "small_decimal",
+      "expression": "1e-4",
+      "formatted": false,
+      "encode_arrays": false,
+      "symmetric": false,
+      "expected": "{\":number:\":0.0001}"
+    },
+    {
+      "name": "negative_zero",
+      "expression": "-0.0",
+      "formatted": false,
+      "encode_arrays": false,
+      "symmetric": false,
+      "expected": "{\":number:\":0}"
+    },
+    {
+      "name": "uint32",
+      "expression": "4294967296",
+      "formatted": false,
+      "encode_arrays": false,
+      "symmetric": false,
+      "expected": "{\":number:\":4294967296}"
+    },
+    {
+      "name": "int64_edge",
+      "expression": "9223372036854775808",
+      "formatted": false,
+      "encode_arrays": false,
+      "symmetric": false,
+      "expected": "{\":number:\":9223372036854775808}"
+    },
+    {
+      "name": "uint64_edge",
+      "expression": "18446744073709551616",
+      "formatted": false,
+      "encode_arrays": false,
+      "symmetric": false,
+      "expected": "{\":number:\":0}"
+    },
+    {
+      "name": "negative_large",
+      "expression": "-1e20",
+      "formatted": false,
+      "encode_arrays": false,
+      "symmetric": false,
+      "expected": "{\":number:\":-9223372036854775808}"
+    },
+    {
+      "name": "zero_key",
+      "expression": "{[0]='zero',[1]='one'}",
+      "formatted": false,
+      "encode_arrays": true,
+      "symmetric": false,
+      "expected": "{\"0\":\"zero\",\"1\":\"one\"}"
+    },
+    {
+      "name": "negative_key",
+      "expression": "{[-1]='negative',[1]='one'}",
+      "formatted": false,
+      "encode_arrays": true,
+      "symmetric": false,
+      "expected": "{\"-1\":\"negative\",\"1\":\"one\"}"
+    },
+    {
+      "name": "empty_nested",
+      "expression": "{x={},a='y'}",
+      "formatted": true,
+      "encode_arrays": false,
+      "symmetric": false,
+      "expected": "{\n   \"a\" : \"y\",\n   \"x\" : {}\n}"
+    }
+  ]
+}

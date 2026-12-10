@@ -1,0 +1,71 @@
+<* layout('layout') *>
+
+<script type="text/javascript">
+var deviceId=<*- deviceId *>; //passed in from broker
+
+var stopIdentifyDeviceSubscription=null;
+
+control4API.once('connect',function() {
+  subscribe();
+});
+
+function subscribe() {
+  control4API.call({ path:'/api/v1/items/'+deviceId+'/identification',
+    type:"GET",
+    callback: function(msg,initial) { 
+        $('#identifyText').text(msg.identifyText);
+      }
+    });
+
+  if(typeof(stopIdentifyDeviceSubscription)=="function") stopIdentifyDeviceSubscription();
+  stopIdentifyDeviceSubscription=control4API.subscribe({ path:'/api/v1/items/'+deviceId+'/identification',
+    type:"POST",
+    data:{},
+    callback: function(msg,initial) { 
+      if(msg.status=="Added Network Binding")
+        $('#Address').val(msg.address)
+      if(msg.status=="Current")
+        $('#Address').val(msg.address)
+      log(msg);
+    }
+  })
+}
+
+function manualIdentify() {
+  control4API.call({ path:'/api/v1/items/'+deviceId+'/identification',
+        type:"POST",
+        data:{address:$('#Address').val()},
+        callback: function(msg,initial) { 
+          if(msg.status=="Added Network Binding")
+            $('#Address').val(msg.address)
+
+          log(msg);
+        }
+      })
+}
+
+
+function disconnect() {
+	control4API.call({ path:'/api/v1/items/'+deviceId+'/identification',
+			type:"DELETE",
+			callback: function(msg,initial) { 
+					log(msg);
+					$('#Address').val('');
+				}
+			});
+}
+</script>
+
+<body>
+  <div id="Identify">
+  	<p><span id="identifyText"></span></p>
+	<br/>
+  <label for="name">Address</label> <input type="text" id="Address" name="Address" />
+  <a href="#" onclick='manualIdentify();'>Set</a>
+  </div>
+
+  <button onclick="disconnect();">Disconnect Device</button>
+
+  <br/><br/>
+  <div id="DebugDiv"></div>
+</body>

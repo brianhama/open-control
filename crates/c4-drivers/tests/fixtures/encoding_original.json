@@ -1,0 +1,51 @@
+{
+  "target": "Control4 3.3.3.660628-res i386",
+  "method": "Direct calls to exported original DeviceUtil Base64 helpers and XmlHelper::XmlEncode, synthetic byte inputs. Original C4 wrappers statically tied to these functions.",
+  "cases": [
+    {
+      "name": "Base64Encode.binary",
+      "input_hex": "00017f80ff",
+      "expected_hex": "4141462f6750383d"
+    },
+    {
+      "name": "Base64Decode.valid",
+      "input_hex": "4141462f6750383d",
+      "expected_hex": "00017f80ff"
+    },
+    {
+      "name": "Base64Decode.invalid",
+      "input_hex": "252525",
+      "expected_hex": ""
+    },
+    {
+      "name": "Base64Decode.unpadded",
+      "input_hex": "5951",
+      "expected_hex": ""
+    },
+    {
+      "name": "Base64Decode.whitespace",
+      "input_hex": "5920513d3d0a",
+      "expected_hex": "61"
+    },
+    {
+      "name": "Base64Decode.noncanonical",
+      "input_hex": "59523d3d",
+      "expected_hex": "61"
+    },
+    {
+      "name": "Base64Decode.empty",
+      "input_hex": "",
+      "expected_hex": ""
+    },
+    {
+      "name": "XmlEscapeString.quotes",
+      "input_hex": "3c263e2227",
+      "expected_hex": "266c743b26616d703b2667743b2671756f743b2661706f733b"
+    },
+    {
+      "name": "XmlEscapeString.binary",
+      "input_hex": "61003c62",
+      "expected_hex": "61"
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "listen": "0.0.0.0",
+  "port": 8443,
+  "director_host": "host.docker.internal",
+  "director_port": 5020,
+  "advertise_address": "192.0.2.10",
+  "common_name": "opencontrol-local",
+  "certificate": "server-chain.pem",
+  "private_key": "server-key.pem"
+}

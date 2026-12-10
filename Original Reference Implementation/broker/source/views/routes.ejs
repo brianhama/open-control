@@ -1,0 +1,38 @@
+<title>Routes</title>
+
+<* layout('layout') *>
+
+<script type="text/javascript">
+
+function updateRoutesDiv(routes) {
+  var htmlRoutes = _.filter(routes, function(entry) { return entry.route.match(/\/html/); });
+  var htmlRoutesSorted = _.sortBy(htmlRoutes, 'route');
+  var links = [];
+  _.each(htmlRoutesSorted, function(entry) {
+    links.push('<a href="' + entry.route + '">' + entry.route + '</a>');
+  });
+
+  $("#Routes").html(links.join('<br/>'));
+}
+
+function getRoutes() {
+  control4API.call({
+    path: '/api/v1/routes',
+    data: <*-JSON.stringify(query)*>,
+    callback: function(msg) {
+      updateRoutesDiv(msg);
+    }
+  });
+}
+
+getRoutes();
+
+</script>
+
+<body>
+  <div id="Routes">
+  </div>
+
+  <br/><br/>
+  <button onclick="getRoutes();">Refresh</button>
+</body>

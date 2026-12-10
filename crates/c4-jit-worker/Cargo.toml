@@ -1,0 +1,30 @@
+[package]
+name = "c4-driver-worker-jit"
+version = "0.1.0"
+edition = "2024"
+publish = false
+
+# Lua variants cannot share a Cargo dependency graph: mlua VM features are
+# mutually exclusive. This independent worker reuses the same host source.
+[workspace]
+
+[dependencies]
+c4-drivers = { path = "../c4-drivers", default-features = false, features = ["luajit"] }
+
+[dev-dependencies]
+aes = { version = "0.8.4", features = ["zeroize"] }
+base64 = "0.22.1"
+ctr = "0.9.2"
+openssl = { version = "0.10.75", features = ["vendored"] }
+serde_json = "1.0.154"
+zip = { version = "2.6.1", default-features = false, features = ["deflate"] }
+
+[target.'cfg(unix)'.dev-dependencies]
+libc = "0.2.191"
+
+# This workspace is independent of the repository root, so repeat its release
+# policy for the shared host's arithmetic and optimization behavior.
+[profile.release]
+lto = "thin"
+codegen-units = 1
+overflow-checks = true

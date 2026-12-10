@@ -1,0 +1,110 @@
+<* layout('layout') *>
+
+
+<style type="text/css">
+
+div.text { 
+  margin: 0; 
+  padding: 0; 
+  padding-bottom: 1.25em; 
+} 
+
+div.text label { 
+  margin: 0; 
+  padding: 0; 
+  display: block; 
+  font-size: 100%; 
+  padding-top: .1em; 
+  padding-right: .25em; 
+  width: 10em; 
+  text-align: right; 
+  float: left; 
+} 
+
+div.text input,
+div.text select, 
+div.text textarea { 
+  margin: 0; 
+  padding: 0; 
+  display: block; 
+  font-size: 100%; 
+} 
+
+input:active, 
+input:focus, 
+input:hover, 
+textarea:active, 
+textarea:focus, 
+textarea:hover { 
+  background-color: lightyellow; 
+  border-color: yellow; 
+} 
+  </style>
+
+<script type="text/javascript">
+
+var stopSubscription=null;
+
+control4API.once('connect',function() {
+  subscribe();
+});
+
+function subscribe() {
+
+  if(typeof(stopSubscription)=="function") stopSubscription();
+  stopSubscription=control4API.subscribe({ path:"/api/v1/items/tileaggregate",
+    type:"POST",
+    data:{"tiles":JSON.parse($("#batchJson").val()) },
+      callback: function(msg,initial) { 
+      log(msg);
+    },
+    started:function(sendSubscriptionMessage) {
+      sendSubscriptionMessage({command:"addTile","tile":"this is my left"});
+    }
+  })
+  log({"status":"Subscribing"})
+}
+
+function LotsOfSubs() {
+  var lightSubs = [];
+  var lightSubCnt = 0;
+  control4API.call({
+    path: '/api/v1/categories/lights?q={"type":7}', type: "GET",
+    callback: function (msg) {
+      for (var i = 0; i < msg.length; i++) {
+        lightSubs[lightSubCnt++] = control4API.subscribe({
+          path: "/api/v1/items/" + msg[i].id + "/variables",
+          type: "GET",
+          data: {"varnames":"LIGHT_STATE"},
+          callback: function (msg, initial) {
+            log(msg);
+          }
+        })
+      }
+    }
+  })
+}
+
+function unsubscribe() {
+  if(typeof(stopSubscription)=="function") stopSubscription();
+  log({"status":"Unsubscribed"})
+}
+
+</script>
+
+<body>
+  <div>
+  	<p>Variables (batch)</p>
+    <label for="batchJson">Batch JSON</label><input type="text" id="batchJson" name="batchJson" size="60" />
+	<br/>
+  </div>
+
+  <button onclick="unsubscribe();">Unsub</button>
+
+  <button onclick="subscribe();">Sub</button>
+
+  <button onclick="LotsOfSubs();">LotsOSubs</button>
+
+  <br/><br/>
+  <div id="DebugDiv"></div>
+</body>

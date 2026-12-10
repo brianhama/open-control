@@ -1,0 +1,13 @@
+[package]
+name = "c4-protobuf"
+version = "0.1.0"
+edition = "2024"
+publish = false
+description = "Typed wire bindings generated from the supplied Control4 protobuf descriptors"
+
+[dependencies]
+prost = "=0.14.6"
+prost-types = "=0.14.6"
+c4-protocol = { path = "../c4-protocol" }
+thiserror.workspace = true
+serde_json.workspace = true

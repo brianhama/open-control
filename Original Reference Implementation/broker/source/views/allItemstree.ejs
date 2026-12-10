@@ -1,0 +1,133 @@
+<* layout('layout') *>
+
+<script type="text/javascript">
+
+var stopItemsSubscription=null;
+
+control4API.once('connect',function() {
+  subscribe();
+});
+
+var items={};
+
+function subscribe() {
+
+  if(typeof(stopItemsSubscription)=="function") stopItemsSubscription();
+  stopItemsSubscription=control4API.subscribe({ path:'/api/v1/items',
+    type:"GET",
+    data:{},
+    callback: function(msgs,initial) { 
+      log(msgs);
+
+      if(initial) {
+        for(var i=0;i<msgs.length;i++){
+          var item=msgs[i];
+          items[item.id]=item;
+        }
+      }
+      else {
+        if(!Array.isArray(msgs)) msgs=[msgs];
+        for(var i=0;i<msgs.length;i++){
+          var msg=msgs[i];       
+          if(msg.compareStatus=="changed")
+            items[msg.id]=msg;
+          if(msg.compareStatus=="removed") 
+            delete items[msg.id];
+          if(msg.compareStatus=="added")
+            items[msg.id]=msg;
+        }
+      }
+      updateTree();
+    }
+  })
+  log({"status":"Subscribing"})
+}
+
+function getItems(typeName,parentType,parentId,sortVar) {
+  var lItems= _.filter(items,function(obj) { return obj["typeName"]==typeName && obj[parentType]==parentId})
+  return _.sortBy(lItems, sortVar);
+}
+function updateTree() {
+  console.log("updating tree")
+  var sites=_.sortBy(_.filter(items,function(obj) { return obj.typeName=="site"}),"siteOrder");
+
+  var tree=$("#tree");
+  tree.empty();
+
+  var divSite=$("<ol/>");
+  tree.append(divSite);
+
+  for(var sn=0;sn<sites.length;sn++) {
+    divSite.append($("<li/>").text(sites[sn].name));
+    var buildings=getItems("building","siteId",sites[sn].id,"buildingOrder")
+    var divBldg=$("<ol/>")
+    divSite.append(divBldg);
+
+    for(var bn=0;bn<buildings.length;bn++) {
+      divBldg.append($("<li/>").text(buildings[bn].name));
+      var floors=getItems("floor","buildingId",buildings[bn].id,"floorOrder")
+      var divFlr=$("<ol/>");
+      divBldg.append(divFlr);
+
+      for(var fn=0;fn<floors.length;fn++ ) {
+        divFlr.append($("<li/>").text(floors[fn].name));
+        var rooms=getItems("room","floorId",floors[fn].id,"roomOrder")
+        var divRm=$("<ol/>");
+        divFlr.append(divRm);
+
+        for(var rn=0;rn<rooms.length;rn++) {
+          divRm.append($("<li/>").text(rooms[rn].name));
+          var devices=getItems("device","roomId",rooms[rn].id,"deviceOrder")
+          var divDev=$("<ol/>")
+          divRm.append(divDev);
+
+          for(var dn=0;dn<devices.length;dn++) {
+            if(devices[dn].type==7) {
+               divDev.append($("<li/>").text(devices[dn].name + ":" + devices[dn].deviceOrder));
+            }
+          }
+        }
+      }
+    }
+  }
+}
+
+function unsubscribe() {
+  if(typeof(stopItemsSubscription)=="function") stopItemsSubscription();
+  log({"status":"Unsubscribed"})
+}
+</script>
+
+<style media="screen" type="text/css">
+ol {
+    list-style: none;
+    margin: 0;
+}
+ol ol {
+    display: inline-block;
+    vertical-align: top;
+}
+li {
+    white-space: nowrap;
+}
+li span {
+    display: inline-block;
+    white-space: normal;
+}
+</style>
+
+<body>
+  <div id="Items">
+  	<p>Items</p>
+	<br/>
+  </div>
+
+  <button onclick="unsubscribe();">Unsub</button>
+
+  <button onclick="subscribe();">Sub</button>
+
+  <br/><br/>
+  <div id="tree">
+  </div>
+  <div id="DebugDiv"></div>
+</body>

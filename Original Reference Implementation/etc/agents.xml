@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<agents>
+    <agent name="Scheduler" library="control4_agent_scheduler"/>
+    <agent name="Update Manager" library="control4_agent_updatemanager"/>
+    <agent name="Backup" library="control4_agent_backup"/>
+    <agent name="Remote Access" library="control4_agent_remoteaccess"/>
+    <agent name="System Diagnostics" library="control4_agent_diagnostics"/>
+    <agent name="Advanced Lighting" library="control4_agent_adv_lighting" projectnewonly="true"/>
+    <agent name="Z-Wave" library="control4_agent_zwave"/>
+    <agent name="Z-Wave Scenes" library="control4_agent_zwave_scenes"/>
+    <agent name="Driver Update" library="control4_agent_driverupdate"/>
+    <agent name="History" library="control4_agent_history"/>
+    <agent name="Identity" library="control4_agent_identity"/>
+    <agent name="UI Configuration" library="control4_agent_uiconfiguration"/>
+    <agent name="Email Notification" library="control4_agent_emailnotification"/>
+    <agent name="Push Notification" library="control4_agent_notification"/>
+    <agent name="Media Sessions" library="control4_agent_media_sessions"/>
+    <agent name="Color" online="true" library="lua_gen" file="control4_agent_color.c4z" version="latest"/>
+    <agent name="Voice Coordinator" online="true" library="lua_gen" file="control4_agent_voicecoordinator.c4z" version="latest"/>
+    <agent name="Recently Played Manager" online="true" library="lua_gen" file="recentlyplayed-agent.c4z" version="latest"/>
+</agents>

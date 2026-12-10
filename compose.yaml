@@ -1,0 +1,42 @@
+name: opencontrol
+
+services:
+  director:
+    build: .
+    image: opencontrol-director:local
+    ports:
+      - "127.0.0.1:15020:15020"
+    restart: unless-stopped
+    stop_signal: SIGINT
+    stop_grace_period: 20s
+    read_only: true
+    volumes:
+      - director-data:/var/lib/opencontrol
+    tmpfs:
+      - /tmp:rw,nosuid,nodev,size=64m,mode=1777
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+
+  broker:
+    build: ./broker
+    image: opencontrol-broker:local
+    depends_on:
+      director:
+        condition: service_healthy
+    restart: unless-stopped
+    read_only: true
+    ports:
+      - "${BROKER_BIND_ADDRESS:-127.0.0.1}:${BROKER_PORT:-443}:8443"
+    volumes:
+      - "${BROKER_CONFIG_DIR:?Set BROKER_CONFIG_DIR to a private config directory}:/config:ro"
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    stop_grace_period: 10s
+
+volumes:
+  director-data:
+    name: ${DIRECTOR_DATA_VOLUME:-opencontrol_director-data}

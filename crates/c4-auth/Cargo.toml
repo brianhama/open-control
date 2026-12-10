@@ -1,0 +1,21 @@
+[package]
+name = "c4-auth"
+version = "0.1.0"
+edition = "2024"
+publish = false
+
+[dependencies]
+c4-protocol = { path = "../c4-protocol" }
+getrandom = "=0.2.17"
+base64 = "=0.22.1"
+ring = "=0.17.14"
+subtle = "=2.6.1"
+serde.workspace = true
+serde_json.workspace = true
+openssl = { version = "0.10.75", features = ["vendored"] }
+zeroize = "1"
+tempfile = "3.27.0"
+
+[target.'cfg(unix)'.dependencies]
+nix = { version = "0.32.0", default-features = false, features = ["fs"] }
+

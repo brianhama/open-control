@@ -1,0 +1,54 @@
+<title>Broker log level</title>
+
+<* layout('layout') *>
+
+<script type="text/javascript">
+
+control4API.once('connect',function() {
+  getloglevel();
+});
+
+function getloglevel() {
+  control4API.call({ path:'/api/v1/logger/level',
+    type:"GET",
+    callback: function(msg) {
+      if(msg.level) {
+        $("#loglevel").val(msg.level);
+      }
+    },
+    error: function(e) {
+      log(e);
+    }
+  })
+}
+
+function setloglevel(val) {
+  control4API.call({ path:'/api/v1/logger/level',
+    type:"PUT",
+    data:{"level": val},
+    callback: function(msg) {
+      log(msg)
+      if(msg.hasOwnProperty("level")) {
+        $("#loglevel").val(msg.level);
+      }
+    },
+    error: function(e) {
+      log(e);
+    }
+  })
+}
+
+</script>
+
+<body>
+  <label for="loglevel">Log level</label>
+  <select name="loglevel" id="loglevel" onclick="setloglevel($('#loglevel option:selected').val());">
+    <option value="debug">debug</option>
+    <option value="info">info</option>
+    <option value="warn">warn</option>
+    <option value="error">error</option>
+  </select>
+  <br/>
+  <br/>
+  <iframe src="/api/v1/logs/debug/broker.log/html?jwt=<*-query.JWT*>" height="800" width="100%"/>
+</body>

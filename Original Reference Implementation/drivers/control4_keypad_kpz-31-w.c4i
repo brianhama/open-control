@@ -1,0 +1,247 @@
+<devicedata>
+  <copyright>Copyright 2004-2005 Control4 Corporation.  All rights reserved.</copyright>
+  <config />
+  <name>3-Button Keypad</name>
+  <small>devices_sm/ThreeButtonKeypad.gif</small>
+  <large>devices_lg/ThreeButtonKeypad.gif</large>
+  <control>control4_keypad</control>
+  <composer_categories>
+    <category>User Interface</category>
+  </composer_categories>
+  <proxy>control4_keypad_kpz-31-w</proxy>
+  <search_types>
+    <type>c4:control4_keypad:KPZ-3B1</type>
+    <type>c4:control4_keypad:C4-KP3-Z</type>
+  </search_types>
+  <driver>100026</driver>
+  <states />
+  <connections>
+    <connection>
+      <id>200</id>
+      <facing>6</facing>
+      <connectionname>Button 1 Link</connectionname>
+      <type>1</type>
+      <consumer>True</consumer>
+      <audiosource>False</audiosource>
+      <videosource>False</videosource>
+      <linelevel>True</linelevel>
+      <classes>
+        <class>
+          <classname>BUTTON_LINK</classname>
+        </class>
+      </classes>
+    </connection>
+    <connection>
+      <id>201</id>
+      <facing>6</facing>
+      <connectionname>Button 2 Link</connectionname>
+      <type>1</type>
+      <consumer>True</consumer>
+      <audiosource>False</audiosource>
+      <videosource>False</videosource>
+      <linelevel>True</linelevel>
+      <classes>
+        <class>
+          <classname>BUTTON_LINK</classname>
+        </class>
+      </classes>
+    </connection>
+    <connection>
+      <id>202</id>
+      <facing>6</facing>
+      <connectionname>Button 3 Link</connectionname>
+      <type>1</type>
+      <consumer>True</consumer>
+      <audiosource>False</audiosource>
+      <videosource>False</videosource>
+      <linelevel>True</linelevel>
+      <classes>
+        <class>
+          <classname>BUTTON_LINK</classname>
+        </class>
+      </classes>
+    </connection>
+    <connection>
+      <id>6001</id>
+      <facing>6</facing>
+      <connectionname>ZIGBEE</connectionname>
+      <type>4</type>
+      <consumer>True</consumer>
+      <audiosource>False</audiosource>
+      <videosource>False</videosource>
+      <linelevel>True</linelevel>
+      <classes>
+        <class>
+          <classname>ZIGBEE</classname>
+        </class>
+      </classes>
+    </connection>
+  </connections>
+  <capabilities>
+    <can_zigbee>True</can_zigbee>
+    <button_count>3</button_count>
+    <does_management>True</does_management>
+  </capabilities>
+  <manufacturer>Control4</manufacturer>
+  <version>2</version>
+  <creator>Control4</creator>
+  <created>5/09/2005 12:30 PM</created>
+  <modified>7/18/2013 11:00 AM</modified>
+  <model>KPZ-3B1</model>
+  <front />
+  <back />
+  <top />
+  <bottom />
+  <left />
+  <right />
+  <events>
+    <event>
+      <id>1</id>
+      <description>When NAME button 1 is pressed</description>
+    </event>
+    <event>
+      <id>2</id>
+      <description>When NAME button 1 is released</description>
+    </event>
+    <event>
+      <id>3</id>
+      <description>When NAME button 2 is pressed</description>
+    </event>
+    <event>
+      <id>4</id>
+      <description>When NAME button 2 is released</description>
+    </event>
+    <event>
+      <id>5</id>
+      <description>When NAME button 3 is pressed</description>
+    </event>
+    <event>
+      <id>6</id>
+      <description>When NAME button 3 is released</description>
+    </event>
+    <event>
+      <id>7</id>
+      <description>When NAME button 4 is pressed</description>
+    </event>
+    <event>
+      <id>8</id>
+      <description>When NAME button 4 is released</description>
+    </event>
+    <event>
+      <id>9</id>
+      <description>When NAME button 5 is pressed</description>
+    </event>
+    <event>
+      <id>10</id>
+      <description>When NAME button 5 is released</description>
+    </event>
+    <event>
+      <id>11</id>
+      <description>When NAME button 6 is pressed</description>
+    </event>
+    <event>
+      <id>12</id>
+      <description>When NAME button 6 is released</description>
+    </event>
+  </events>
+  <commands>
+    <command>
+      <id>1</id>
+      <description>Press NAME button 1 </description>
+    </command>
+    <command>
+      <id>2</id>
+      <description>Release NAME button 1 </description>
+    </command>
+    <command>
+      <id>3</id>
+      <description>Press NAME button 2 </description>
+    </command>
+    <command>
+      <id>4</id>
+      <description>Release NAME button 2 </description>
+    </command>
+    <command>
+      <id>5</id>
+      <description>Press NAME button 3 </description>
+    </command>
+    <command>
+      <id>6</id>
+      <description>Release NAME button 3 </description>
+    </command>
+    <command>
+      <id>7</id>
+      <description>Press NAME button 4 </description>
+    </command>
+    <command>
+      <id>8</id>
+      <description>Release NAME button 4 </description>
+    </command>
+    <command>
+      <id>9</id>
+      <description>Press NAME button 5 </description>
+    </command>
+    <command>
+      <id>10</id>
+      <description>Release NAME button 5 </description>
+    </command>
+    <command>
+      <id>11</id>
+      <description>Press NAME button 6 </description>
+    </command>
+    <command>
+      <id>12</id>
+      <description>Release NAME button 6 </description>
+    </command>
+  </commands>
+  <conditionals>
+    <conditional>
+      <id>1</id>
+      <description> NAME button 1 is pressed</description>
+    </conditional>
+    <conditional>
+      <id>2</id>
+      <description> NAME button 1 is released</description>
+    </conditional>
+    <conditional>
+      <id>3</id>
+      <description> NAME button 2 is pressed</description>
+    </conditional>
+    <conditional>
+      <id>4</id>
+      <description> NAME button 2 is released</description>
+    </conditional>
+    <conditional>
+      <id>5</id>
+      <description> NAME button 3 is pressed</description>
+    </conditional>
+    <conditional>
+      <id>6</id>
+      <description> NAME button 3 is released</description>
+    </conditional>
+    <conditional>
+      <id>7</id>
+      <description> NAME button 4 is pressed</description>
+    </conditional>
+    <conditional>
+      <id>8</id>
+      <description> NAME button 4 is released</description>
+    </conditional>
+    <conditional>
+      <id>9</id>
+      <description> NAME button 5 is pressed</description>
+    </conditional>
+    <conditional>
+      <id>10</id>
+      <description> NAME button 5 is released</description>
+    </conditional>
+    <conditional>
+      <id>11</id>
+      <description> NAME button 6 is pressed</description>
+    </conditional>
+    <conditional>
+      <id>12</id>
+      <description> NAME button 6 is released</description>
+    </conditional>
+  </conditionals>
+</devicedata>

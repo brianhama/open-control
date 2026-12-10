@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<plugins>
+    <plugin name="MediaManager" library="MediaManager"/>
+    <plugin name="Navigator" library="ListNavigator"/>
+    <plugin name="Reflash" library="Flash"/>
+    <plugin name="FileScanner" library="FileScanner"/>
+    <plugin name="ZigbeeManager" library="ZigbeeManager"/>
+</plugins>

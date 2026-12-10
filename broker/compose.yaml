@@ -1,0 +1,16 @@
+name: opencontrol-broker
+services:
+  broker:
+    build: .
+    image: opencontrol-broker:local
+    restart: unless-stopped
+    read_only: true
+    ports:
+      - "${BROKER_BIND_ADDRESS:-127.0.0.1}:${BROKER_PORT:-443}:8443"
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    volumes:
+      - "${BROKER_CONFIG_DIR:?Set BROKER_CONFIG_DIR to a private config directory}:/config:ro"
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    stop_grace_period: 10s

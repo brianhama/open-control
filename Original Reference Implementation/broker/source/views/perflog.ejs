@@ -1,0 +1,131 @@
+<title>Broker Performance</title>
+
+<* layout('layout') *>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/vis/4.21.0/vis.js"></script>
+<link href="https://cdnjs.cloudflare.com/ajax/libs/vis/4.21.0/vis.css" rel="stylesheet" type="text/css" />
+
+<script type="text/javascript">
+
+control4API.once('connect',function() {
+  getperflogtype();
+});
+
+function getperflogtype() {
+  control4API.call({ path:'/api/v1/logger/perflog/type',
+    type:"GET",
+    callback: function(msg) {
+      $("#perflogtype").val(msg.type);
+    },
+    error: function(e) {
+      log(e);
+    }
+  })
+}
+
+function setperflogtype(val) {
+  control4API.call({ path:'/api/v1/logger/perflog/type',
+    type:"PUT",
+    data:{"type": val},
+    callback: function(msg) {
+      log(msg)
+      if(msg.hasOwnProperty("type")) {
+        $("#perflogtype").val(msg.type);
+      }
+    },
+    error: function(e) {
+      log(e);
+    }
+  })
+}
+
+function escapeHtml(unsafe) {
+    return unsafe
+         .replace(/&/g, "&amp;")
+         .replace(/</g, "&lt;")
+         .replace(/>/g, "&gt;")
+         .replace(/"/g, "&quot;")
+         .replace(/'/g, "&#039;");
+}
+
+function loadperflog() {
+  control4API.call({ path:'/api/v1/logger/perflog',
+    type:"GET",
+    callback: function(msg) {
+      var container = $('#perflogcontent');
+      container.html('');
+      //document.getElementById('perflogcontent');
+      //container.innerHTML = "";
+      var items = new vis.DataSet();
+      var groups = new vis.DataSet();
+      var lines = msg.split('\n');
+      var start = 0;
+      for (var i = 0; i < lines.length; i++) {
+        if (lines[i] != "") {
+          var item = JSON.parse(lines[i]);
+          item.title = item.end - item.start;
+          var content = item.content;
+          item.content = "";
+          item.id = i;
+          item.group = i;
+          if (!item.end) {
+            item.end = item.start + 1;
+          }
+          groups.add({id:i, content:escapeHtml(content.substr(0,60)), title:content, start:item.start});
+          items.add(item);
+          if (i == 0) {
+            start = item.start;
+          }
+        }
+      }
+      var timeline = new vis.Timeline(container[0], items, groups, {
+        orientation: { axis:'both' },
+        verticalScroll:true,
+        horizontalScroll:true,
+        zoomKey:'ctrlKey',
+        min:start,
+        groupOrder:'start',
+        margin: { axis:0, item:0},
+        showCurrentTime:false,
+        configure:true
+      });
+    },
+    error: function(e) {
+      log(e);
+    }
+  })
+}
+
+function clearperflog() {
+  control4API.call({ path:'/api/v1/logger/perflog',
+    type:"DELETE",
+    callback: function(msg) {
+      log(msg);
+    },
+    error: function(e) {
+      log(e);
+    }
+  })
+}
+
+</script>
+
+<body>
+  <label for="perflogtype">Performance Logging</label>
+  <select name="perflogtype" id="perflogtype">
+    <option value="none">None</option>
+    <option value="broker">Broker Only</option>
+    <option value="all">All</option>
+  </select>
+  <button onclick="clearperflog(); setperflogtype($('#perflogtype option:selected').val());">Set Log Level</button>
+  <button onclick="setperflogtype('none');">Stop</button>
+  <br/>
+  <br/>
+  <button onclick="$('#perflogcontent').html('');">Clear Log View</button>
+  <br/>
+  <br/>
+  <button onclick="loadperflog();">Load Log View</button>
+  <br/>
+  <br/>
+  <div id="perflogcontent"/>
+</body>

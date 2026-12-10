@@ -1,0 +1,48 @@
+<* layout('layout') *>
+
+<script type="text/javascript">
+
+var stopSubscription=null;
+
+control4API.once('connect',function() {
+  subscribe();
+});
+
+function subscribe() {
+
+  if(typeof(stopSubscription)=="function") stopSubscription();
+  stopSubscription=control4API.subscribe({ path:"/api/v1/items/events/cache_status",
+    type:"GET",
+    data:<*-JSON.stringify(query)*>,
+    callback: function(msg,initial) { 
+      if(msg.status)
+        $("#status").text(msg.status);
+      if(msg.progress)
+        $("#progress").text(msg.progress);
+    }
+  })
+  log({"status":"Subscribing"})
+}
+
+function unsubscribe() {
+  if(typeof(stopSubscription)=="function") stopSubscription();
+  log({"status":"Unsubscribed"})
+}
+
+</script>
+
+<body>
+  <div>
+  	<p><*-title*></p>
+	<br/>
+  </div>
+
+  <button onclick="unsubscribe();">Unsub</button>
+
+  <button onclick="subscribe();">Sub</button>
+
+
+  <br/><br/>
+  <div id="progress"></div>
+  <div id="status"></div>
+</body>

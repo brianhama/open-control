@@ -1,0 +1,123 @@
+<* layout('layout') *>
+
+<script type="text/javascript">
+
+control4API.once('connect',function() {
+  refresh();
+});
+
+var QUERY=<*-JSON.stringify(query)*>;
+
+function addToQueryString(query,obj) {
+  var outstr="";
+  sep="&";
+  if(query.indexOf("?")==-1) sep="?";
+  for(var key in obj) {
+    outstr+=sep + encodeURI(key) + "=" + encodeURI(obj[key]);
+    sep="&";
+  }
+  return query + outstr;
+}
+
+function getDir(x,y) {
+  if(x>0.3 && y<0.7 && x<0.7 && y>0.3) return "HOME_POSITION";
+  if(x<0.3 && y>0.3 && y<0.7) return "PAN_RIGHT";
+  if(x>0.7 && y>0.3 && y<0.7) return "PAN_LEFT";
+  if(y<0.3 && x>0.3 && x<0.7) return "TILT_DOWN";
+  if(y>0.7 && x>0.3 && x<0.7) return "TILT_UP";
+}
+
+function updateImage(camDiv) {
+  var getImage = camDiv.attr('data').replace(/\[Resolution\]/, "8");
+  
+  QUERY.r = Math.random();
+  var url = addToQueryString(getImage, QUERY);
+
+  var img = camDiv.find('img');
+  if (img.length > 0) {
+    $(img).one('load',function(){$(this).stop().animate({opacity:1}, 50)}).animate({opacity:0.75}, 500).attr('src', url);
+  } else {
+    img = $('<img>', {
+      src: url
+    });
+    camDiv.prepend(img);
+    img.click(function(e) {
+      var img=$(this);
+      var parentOffset = $(this).offset(); 
+      var width= $(this).width();
+      var height= $(this).height();
+      var relX = e.pageX - parentOffset.left;
+      var relY = e.pageY - parentOffset.top;
+      console.log(relX/width,relY/height);
+      updateDiv($(this).parent(),getDir(relX/width, relY/height));
+    })
+  }
+  log({"status":"Updating image "+url})
+
+}
+
+var updatePicTID;
+function updateDiv(camDiv,direction) {
+  console.log("Updating ", direction);
+  if(!direction || direction && direction=="HOME_POSITION") {
+    updateImage(camDiv);
+  }
+  else {
+    var img = camDiv.find('img').animate({opacity:0.75}, 500);
+    control4API.call({ path:'/api/v1/categories/cameras/' + $(camDiv).attr("camID") + '/' + direction,
+      type:"PUT",
+      data:<*-JSON.stringify(query)*>,
+      callback: function(msg,initial) { 
+        clearTimeout(updatePicTID);
+        updatePicTID=setTimeout(function() {updateDiv(camDiv);},2000);
+      }
+    })
+    log({"status":"Updating Image " + direction})
+
+    //left,right,up,down
+  }
+}
+
+function initializeDiv(cam) {
+  log("Initializing ", cam.Name);
+  var camDiv=$("#cam"+cam.id);
+  if(camDiv.length==0) {
+    camDiv=$('<div id="cam'+cam.id+'"></div>');
+    $("#Cameras").append(camDiv);
+    camDiv.attr('data','/api/v1/categories/cameras/'+cam.id+cam.GET_IMAGE);
+    camDiv.attr("camID",cam.id);
+    updateDiv($(camDiv));
+  }
+  else
+    camDiv.attr("camID",cam.id);
+}
+
+var cameraList=[];
+function refresh() {
+  $('#Cameras').empty();
+  control4API.call({ path:'/api/v1/categories/cameras/summary',
+    type:"GET",
+    data:<*-JSON.stringify(query)*>,
+    callback: function(msg,initial) { 
+      cameraList=msg;
+      for(var i=0;i<cameraList.length;i++) {
+        initializeDiv(cameraList[i]);
+      }
+    }
+  })
+  log({"status":"Getting Camera List"})
+}
+
+</script>
+
+<body>
+  <div id="Cameras">
+	<br/>
+  </div>
+
+  <button onclick="refresh();">Refresh</button>
+
+
+  <br/><br/>
+  <div id="DebugDiv"></div>
+</body>

@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<* layout('layout') *>
+<html>
+  <head>
+    <link rel="stylesheet" href="//cdn.jsdelivr.net/chartist.js/latest/chartist.min.css">
+    <script src="//cdn.jsdelivr.net/chartist.js/latest/chartist.min.js"></script>
+    <style>
+    .ct-series-a .ct-line {
+      /* Set the colour of this series line */
+      stroke: red;
+      /* Control the thikness of your lines */
+      stroke-width: 1px;
+    }
+    .ct-series-b .ct-line {
+      /* Set the colour of this series line */
+      stroke: blue;
+      /* Control the thikness of your lines */
+      stroke-width: 1px;
+    }
+    </style>
+  </head>
+</html>
+<script type="text/javascript">
+
+control4API.once('connect',function() {
+  start();
+})
+control4API.on('reconnect',function() {
+  if(typeof(unsub)=="function") unsub();
+  unsub=null;
+  start();
+})
+
+var unsub=null;
+
+function subscribe() {
+    unsub=control4API.subscribe({ path:'/api/v1/tracker/memory',
+      type:"GET",
+      data:<*-JSON.stringify(query)*>,
+      callback: function(msg,initial) {
+        if(msg.logMemoryEveryChange) {
+          console.log("reloading after logMemoryEveryChange")
+          start();
+        }
+
+        if(!(msg instanceof Array)) msg=[msg];
+        _.each(msg,function(row) {
+          rss.push(row.rss/(1024*1024));
+          heapTotal.push(row.heapTotal/(1024*1024));
+          external.push(row.external/(1024*1024));
+          arrayBuffers.push(row.arrayBuffers/(1024*1024));
+          heapUsed.push(row.heapUsed/(1024*1024));
+          labels.push(row.date);
+        })
+        //console.log(msg);
+        chartData([{name:"RSS", data:rss}, {name:"HeapUsed", data:heapUsed}, {name:"HeapTotal", data:heapTotal},{name:"External", data:external},{name:"arrayBuffers", data:arrayBuffers}],labels);
+      }
+    })
+
+}
+
+var rss=[];
+var heapUsed=[];
+var heapTotal=[];
+var external=[];
+var arrayBuffers=[];
+var labels=[];
+
+function start() {
+
+  control4API.call({ path:'/api/v1/tracker/memory',
+    type:"GET",
+    data:<*-JSON.stringify(query)*>,
+    callback: function(msg,initial) {
+
+      rss=[];
+      heapUsed=[];
+      labels=[];
+      heapTotal=[];
+      external=[];
+      arrayBuffers=[];
+
+      if(!unsub) subscribe();
+
+      _.each(msg,function(row) {
+        rss.push(row.rss/(1024*1024));
+        heapUsed.push(row.heapUsed/(1024*1024));
+        heapTotal.push(row.heapTotal/(1024*1024));
+        external.push(row.external/(1024*1024));
+        arrayBuffers.push(row.arrayBuffers/(1024*1024));
+        labels.push(row.date);
+      })
+      log({"status":"Processed data"});
+      chartData([{name:"RSS", data:rss}, {name:"HeapUsed", data:heapUsed}, {name:"HeapTotal", data:heapTotal},{name:"External", data:external},{name:"arrayBuffers", data:arrayBuffers}],labels);
+    }
+  })
+  log({"status":"Getting data"})
+}
+
+function chartData(data,labels) {
+  var data = {
+      labels: labels,
+      series: data,
+  };
+
+  var mod=Math.floor(labels.length/15);
+  
+  console.log(mod);
+  new Chartist.Line('.ct-chart', data, {
+    showPoint: false,
+    fullWidth: true,
+    axisX: {
+    labelInterpolationFnc: function(value, index) {
+      return index % mod === 0 ? value : null;
+    }
+  }});
+
+}
+</script>
+
+<body>
+  <div class="ct-chart ct-perfect-fourth"></div>
+  <div id="DebugDiv"></div>
+</body>

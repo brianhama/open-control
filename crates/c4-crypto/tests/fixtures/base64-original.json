@@ -1,0 +1,345 @@
+[
+  {
+    "index": 0,
+    "failed": true,
+    "error_code": 33,
+    "decoded_hex": "",
+    "input": ""
+  },
+  {
+    "index": 1,
+    "failed": true,
+    "error_code": 10,
+    "decoded_hex": "",
+    "input": "YQ"
+  },
+  {
+    "index": 2,
+    "failed": true,
+    "error_code": 10,
+    "decoded_hex": "",
+    "input": "YQ="
+  },
+  {
+    "index": 3,
+    "failed": false,
+    "error_code": 0,
+    "decoded_hex": "61",
+    "input": "YQ=="
+  },
+  {
+    "index": 4,
+    "failed": false,
+    "error_code": 0,
+    "decoded_hex": "61",
+    "input": "YR=="
+  },
+  {
+    "index": 5,
+    "failed": false,
+    "error_code": 0,
+    "decoded_hex": "61",
+    "input": "YQ==="
+  },
+  {
+    "index": 6,
+    "failed": false,
+    "error_code": 0,
+    "decoded_hex": "61",
+    "input": "YQ===="
+  },
+  {
+    "index": 7,
+    "failed": false,
+    "error_code": 0,
+    "decoded_hex": "61",
+    "input": "YQ====="
+  },
+  {
+    "index": 8,
+    "failed": false,
+    "error_code": 0,
+    "decoded_hex": "61000000",
+    "input": "YQ======"
+  },
+  {
+    "index": 9,
+    "failed": false,
+    "error_code": 0,
+    "decoded_hex": "61",
+    "input": "YQ==a"
+  },
+  {
+    "index": 10,
+    "failed": false,
+    "error_code": 0,
+    "decoded_hex": "61",
+    "input": "YQ==ab"
+  },
+  {
+    "index": 11,
+    "failed": false,
+    "error_code": 0,
+    "decoded_hex": "61",
+    "input": "YQ==abc"
+  },
+  {
+    "index": 12,
+    "failed": false,
+    "error_code": 0,
+    "decoded_hex": "61000069b71d",
+    "input": "YQ==abcd"
+  },
+  {
+    "index": 13,
+    "failed": false,
+    "error_code": 0,
+    "decoded_hex": "61000069b71d",
+    "input": "YQ==abcde"
+  },
+  {
+    "index": 14,
+    "failed": false,
+    "error_code": 0,
+    "decoded_hex": "61000081aadb",
+    "input": "YQ==garbage"
+  },
+  {
+    "index": 15,
+    "failed": true,
+    "error_code": 10,
+    "decoded_hex": "",
+    "input": "YQ==garbage!"
+  },
+  {
+    "index": 16,
+    "failed": false,
+    "error_code": 0,
+    "decoded_hex": "61",
+    "input": "YQ==\\n"
+  },
+  {
+    "index": 17,
+    "failed": false,
+    "error_code": 0,
+    "decoded_hex": "61",
+    "input": "YQ==%"
+  },
+  {
+    "index": 18,
+    "failed": true,
+    "error_code": 10,
+    "decoded_hex": "",
+    "input": "YQ==%%%%"
+  },
+  {
+    "index": 19,
+    "failed": true,
+    "error_code": 10,
+    "decoded_hex": "",
+    "input": "Y Q=="
+  },
+  {
+    "index": 20,
+    "failed": false,
+    "error_code": 0,
+    "decoded_hex": "61",
+    "input": " YQ=="
+  },
+  {
+    "index": 21,
+    "failed": false,
+    "error_code": 0,
+    "decoded_hex": "61",
+    "input": "YQ== "
+  },
+  {
+    "index": 22,
+    "failed": false,
+    "error_code": 0,
+    "decoded_hex": "61",
+    "input": "YQ==\t"
+  },
+  {
+    "index": 23,
+    "failed": false,
+    "error_code": 0,
+    "decoded_hex": "61",
+    "input": "YQ==\r"
+  },
+  {
+    "index": 24,
+    "failed": false,
+    "error_code": 0,
+    "decoded_hex": "61",
+    "input": "YQ==\n"
+  },
+  {
+    "index": 25,
+    "failed": false,
+    "error_code": 0,
+    "decoded_hex": "61",
+    "input": "Y Q==\n"
+  },
+  {
+    "index": 26,
+    "failed": false,
+    "error_code": 0,
+    "decoded_hex": "61",
+    "input": " YQ==\n"
+  },
+  {
+    "index": 27,
+    "failed": true,
+    "error_code": 10,
+    "decoded_hex": "",
+    "input": "YQ==\nYg==\n"
+  },
+  {
+    "index": 28,
+    "failed": false,
+    "error_code": 0,
+    "decoded_hex": "61000062",
+    "input": "YQ==Yg=="
+  },
+  {
+    "index": 29,
+    "failed": true,
+    "error_code": 10,
+    "decoded_hex": "",
+    "input": "YQ==\n%%%%"
+  },
+  {
+    "index": 30,
+    "failed": false,
+    "error_code": 0,
+    "decoded_hex": "61",
+    "input": "%%%%\nYQ==\n"
+  },
+  {
+    "index": 31,
+    "failed": false,
+    "error_code": 0,
+    "decoded_hex": "61",
+    "input": "YQ==\r\n"
+  },
+  {
+    "index": 32,
+    "failed": false,
+    "error_code": 0,
+    "decoded_hex": "61",
+    "input": "\nYQ=="
+  },
+  {
+    "index": 33,
+    "failed": true,
+    "error_code": 10,
+    "decoded_hex": "",
+    "input": "\\nYQ=="
+  },
+  {
+    "index": 34,
+    "failed": true,
+    "error_code": 10,
+    "decoded_hex": "",
+    "input": "\\r\\nYQ=="
+  },
+  {
+    "index": 35,
+    "failed": true,
+    "error_code": 10,
+    "decoded_hex": "",
+    "input": "Y"
+  },
+  {
+    "index": 36,
+    "failed": false,
+    "error_code": 0,
+    "decoded_hex": "61",
+    "input": "YQ=="
+  },
+  {
+    "index": 37,
+    "failed": true,
+    "error_code": 10,
+    "decoded_hex": "",
+    "input": "YQ==\nYg=="
+  },
+  {
+    "index": 38,
+    "failed": true,
+    "error_code": 10,
+    "decoded_hex": "",
+    "input": "YQ==\nYg==z"
+  },
+  {
+    "index": 39,
+    "failed": true,
+    "error_code": 10,
+    "decoded_hex": "",
+    "input": "YQ==\nYg==abcde"
+  },
+  {
+    "index": 40,
+    "failed": true,
+    "error_code": 10,
+    "decoded_hex": "",
+    "input": "YQ==\nYg==\nYw==\n"
+  },
+  {
+    "index": 41,
+    "failed": false,
+    "error_code": 0,
+    "decoded_hex": "616263646566",
+    "input": "YWJj\nZGVm"
+  },
+  {
+    "index": 42,
+    "failed": false,
+    "error_code": 0,
+    "decoded_hex": "616263646566",
+    "input": "YWJj\nZGVm\n"
+  },
+  {
+    "index": 43,
+    "failed": true,
+    "error_code": 10,
+    "decoded_hex": "",
+    "input": "YWJj\rZGVm"
+  },
+  {
+    "index": 44,
+    "failed": true,
+    "error_code": 10,
+    "decoded_hex": "",
+    "input": "YWJj ZGVm"
+  },
+  {
+    "index": 45,
+    "failed": true,
+    "error_code": 10,
+    "decoded_hex": "",
+    "input": "YWJj\tZGVm"
+  },
+  {
+    "index": 46,
+    "failed": true,
+    "error_code": 10,
+    "decoded_hex": "",
+    "input": "YWJj\nZGVm!"
+  },
+  {
+    "index": 47,
+    "failed": false,
+    "error_code": 0,
+    "decoded_hex": "61",
+    "input": "YQ==\u000b"
+  },
+  {
+    "index": 48,
+    "failed": false,
+    "error_code": 0,
+    "decoded_hex": "61",
+    "input": "YQ==\f"
+  }
+]

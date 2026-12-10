@@ -1,0 +1,75 @@
+<* layout('layout') *>
+
+<style media="screen" type="text/css">
+    span.sshout { font-family: monospace; }
+    #cmdInput { width: 90%; }
+</style>
+
+<script type="text/javascript" src="https://cdn.jsdelivr.net/npm/ansi_up@4.0.4/ansi_up.min.js"></script>
+<script type="text/javascript">
+
+    var scriptId = <*- scriptId *>;
+    var ansi_up = new AnsiUp;
+    var stopSub = null;
+
+    function logit(msg) {
+        var div = $('#log');
+        var scroll = true;
+        if ($(document).scrollTop() != $(document).height() - $(window).height()) {
+            scroll = false;
+        }
+
+        if (Array.isArray(msg)) {
+            msg = msg.join("");
+        }
+
+        msg = ansi_up.ansi_to_html(msg);
+
+        $('<span class="sshout"/>').html(msg).appendTo(div);
+        if (scroll) {
+            $(document).scrollTop($(document).height() - $(window).height());
+        }
+
+        pruneChildren(div);
+    }
+
+    function execute() {
+        if (typeof stopSub === 'function') {
+            stopSub();
+        }
+
+        var command = '<*-scriptName*> ' + $('#cmdInput').val(); 
+        logit(`Executing script: ${command}\n`);
+        logit(`Note: If nothing happens, check console for errors\n\n`);
+
+        stopSub = control4API.subscribe({
+            path: `/api/v1/sysman/support_scripts/${scriptId}`,
+            type: 'POST',
+            data: { command },
+            callback: function(msg, initial) {
+                logit(msg);
+                logit('\n');
+            }
+        });
+    };
+
+    function unsubscribe() {
+        if (typeof stopSub === 'function') {
+            stopSub();
+            logit('Unsubscribed\n\n');
+            stopSub = undefined;
+        }
+    };
+</script>
+
+<body>
+    <div>
+        <p><b>Description: </b><*-description*></p>
+        <p><b>Insert arguments: </b></p>
+        <p><label><*-scriptName*> </label><input type="text" id="cmdInput" name="cmdInput" width="100px"></p>
+        <button onclick="execute()">Execute</button>
+        <button onclick="unsubscribe();">Unsubscribe</button>
+    </div>
+
+    <div id="log" style="word-wrap: break-word;white-space: pre;margin: 5px;background: black;color: white;"></div>
+</body>

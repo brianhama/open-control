@@ -1,0 +1,156 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<categories version="3.0.0">
+  <category name="Audio/Video">
+    <proxy>control4_network_mediastorage</proxy>
+    <proxy>control4_modulator</proxy>
+    <proxy>media_service</proxy>
+    <proxy>rf_cable</proxy>
+    <proxy>rf_fm</proxy>
+    <proxy>rf_am</proxy>
+    <proxy>rf_am_fm</proxy>
+    <proxy>rf_xm</proxy>
+    <proxy>rf_directv</proxy>
+    <proxy>rf_dish</proxy>
+    <proxy>rf_internet</proxy>
+    <proxy>rf_sirius</proxy>
+    <proxy>rf_sky</proxy>
+    <proxy>rf_star</proxy>
+    <proxy>rf_uhf_vhf</proxy>
+    <proxy>rf_usdtv</proxy>
+    <proxy>rf_voom</proxy>
+    <proxy>rf_xm</proxy>
+    <proxy>tunerXM</proxy>
+    <proxy>plasma</proxy>
+    <proxy>control4_digitalaudio</proxy>
+    <proxy>tuner</proxy>
+    <proxy>tv</proxy>
+    <proxy>vcr</proxy>
+    <proxy>cable</proxy>
+    <proxy>projector</proxy>
+    <proxy>receiver</proxy>
+    <proxy>satellite</proxy>
+    <proxy>media_player</proxy>
+    <proxy>ipod</proxy>
+    <proxy>amplifier</proxy>
+    <proxy>aswitch</proxy>
+    <proxy>avswitch</proxy>
+    <proxy>cd</proxy>
+    <proxy>discchanger</proxy>
+    <proxy>dvd</proxy>
+    <proxy>control4_speakerpoint</proxy>
+    <proxy>audiomixer</proxy>
+  </category>
+  <category name="Cameras">
+    <proxy>camera_ip_http</proxy>
+    <proxy>camera</proxy>
+  </category>
+  <category name="Controllers">
+    <proxy>controller</proxy>
+    <proxy>control4_hc*</proxy>
+    <proxy>control4_ea*</proxy>
+    <proxy>control4_ec*</proxy>
+    <proxy>control4_ca*</proxy>
+    <proxy>control4_contactrelayextender</proxy>
+    <proxy>control4_iox</proxy>
+  </category>
+  <category name="Lights">
+    <proxy>light_v2</proxy>
+    <proxy>light</proxy>
+    <proxy>fan</proxy>
+    <proxy>outlet_wireless</proxy>
+    <proxy>outlet_light</proxy>
+    <proxy>outlet_switch_module</proxy>
+    <proxy>outlet_dimmer_module</proxy>
+    <proxy>din_rail_2_panel</proxy>
+    <proxy>din_rail_5_panel</proxy>
+    <proxy>din_rail_8_channel_dimmer_module</proxy>
+    <proxy>din_rail_8_channel_0-10V_module</proxy>
+    <proxy>din_rail_8_port_ethernet_switch </proxy>
+    <proxy>din_rail_8_channel_relay_module</proxy>
+  </category>
+  <category name="User Interface">
+    <proxy>control4_sr150</proxy>
+    <proxy>control4_srh150</proxy>
+    <proxy>control4_srhl150</proxy>
+    <proxy>control4_cr250</proxy>
+    <proxy>control4_sr250</proxy>
+    <proxy>control4_sr260</proxy>
+    <proxy>control4_touchscreen*</proxy>
+    <proxy>uidevice</proxy>
+    <proxy>keypad_proxy</proxy>
+    <proxy>uibutton</proxy>
+    <proxy>intercomproxy</proxy>
+    <proxy>doorstation</proxy>
+    <proxy>doorstation_bcm</proxy>
+    <proxy>avconferencing</proxy>
+    <proxy>sip_phone</proxy>
+    <proxy>control4_keypad*</proxy>
+  </category>
+  <category name="Motorization">
+    <proxy>control4_wirelessrelay</proxy>
+    <proxy>control4_whpc</proxy>
+    <proxy>control4_wirelessbutton</proxy>
+    <proxy>cardaccess_wirelessrelay</proxy>
+    <proxy>cardaccess_whpc</proxy>
+    <proxy>cardaccess_wirelessbutton</proxy>
+    <proxy>outlet_switch_module</proxy>
+    <proxy>control4_relaysingle*</proxy>
+    <proxy>relaysingle_motor*</proxy>
+    <proxy>relaysingle_fountain*</proxy>
+    <proxy>relaysingle_gasfireplace_c4</proxy>
+    <proxy>relaysingle_fan_c4</proxy>
+    <proxy>screen</proxy>
+  </category>
+  <category name="Sensors">
+    <proxy>control4_wirelesscontact</proxy>
+    <proxy>control4_wirelesspir</proxy>
+    <proxy>cardaccess_wirelesscontact</proxy>
+    <proxy>cardaccess_wirelesspir</proxy>
+    <proxy>relaycontact_garagedoor_c4</proxy>
+    <proxy>contactsingle* </proxy>
+  </category>
+  <category name="Comfort">
+    <proxy>control4_thermostat_proxy</proxy>
+    <proxy>control4_thermostat_keypad</proxy>
+    <proxy>thermostatV2</proxy>
+    <proxy>thermostat</proxy>
+    <proxy>fireplace</proxy>
+  </category>
+  <category name="Blinds/Shades">
+    <proxy>blind</proxy>
+    <proxy>blindV2</proxy>
+    <proxy>blind_ir</proxy>
+    <proxy>blind_mechoshade_single</proxy>
+    <proxy>blind_single_relay</proxy>
+    <proxy>blind_double_relay</proxy>
+  </category>
+  <category name="Security">
+    <proxy>security</proxy>
+    <proxy>securitypanel</proxy>
+    <proxy>standalonesecurity</proxy>
+  </category>
+  <category name="Locks">
+    <proxy>relaysingle_doorlock_c4</proxy>
+    <proxy>Lock_Zigbee_Baldwin_SmartLock</proxy>
+    <proxy>DriverWorks_BlackDecker_Lock</proxy>
+    <proxy>Lock_Zigbee_Kwikset_SmartLock</proxy>
+    <proxy>Lock_ZigBee_Yale</proxy>
+  </category>
+  <category name="Pool and Spa">
+    <proxy>pool</proxy>
+  </category>
+  <category name="Power">
+  </category>
+  <category name="Communications">
+  </category>
+  <category name="Storage">
+  </category>
+  <category name="Experience">
+  </category>
+  <category name="Agents">
+  </category>
+  <category name="ToolKit">
+  </category>
+  <category name="Others">
+  </category>
+</categories>

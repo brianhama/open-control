@@ -1,0 +1,19 @@
+{
+  "source_library_sha256": "b53d02e1780ab89b8389de76417c29262eebed4b3165d67fefcbd0d0edc58ec6",
+  "schema_files_sha256": {
+    "C4DirectorTypesPBuf.proto": "0839595a85fa4206f86ed056cc9c11015a65f2da8336ae2345b63bb27a911180",
+    "C4MessagePBuf.proto": "4b0d5743cb44b25248fb0faeafef8cfb287483eaa0fc870394429630cc9a0026",
+    "C4TypesPBuf.proto": "9a29c73b79b10219fe238cbafdd56544878289f1666c2444eb9db72572e0184f",
+    "DirectorEventPEnum.proto": "e28953cb6de3ba7baf3d5b30ae1b3239854250405f453d1a25723c775a6d4568",
+    "SystemEventDataPBuf.proto": "20e63824689a48d2235d5fa3638a4f94d95c46555a1c2d48f73a8a726b264144"
+  },
+  "prost_build_version": "0.14.6",
+  "protoc_version": "libprotoc 29.3",
+  "recovered_message_count": 115,
+  "recovered_enum_count": 7,
+  "generated_sha256": {
+    "c4.pb.rs": "f47b611f9c8dc9e58915143b59dbc7f6bace39ca31f93dbd0f47d0a454179eca",
+    "descriptor_set.bin": "9c44c56f1f7d124d40dc56ff71083bdf98820261ab99fa3ba5d855fd738c9bd1"
+  },
+  "runtime_observed": false
+}

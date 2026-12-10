@@ -1,0 +1,18 @@
+[package]
+name = "c4-crypto"
+version = "0.1.0"
+edition = "2024"
+description = "bounded Control4 cryptographic compatibility"
+publish = false
+
+[dependencies]
+openssl = { version = "0.10.75", features = ["vendored"] }
+getrandom = "=0.2.17"
+aes = { version = "0.8.4", features = ["zeroize"] }
+ctr = "0.9.2"
+base64 = "0.22.1"
+thiserror = "2.0.21"
+zeroize = "1.8.2"
+
+[dev-dependencies]
+serde_json = "1.0.154"

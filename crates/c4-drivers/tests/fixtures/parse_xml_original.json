@@ -1,0 +1,94 @@
+{
+  "source_artifact_sha256": "b864873ccd8fe66c6149403912497fd3fb9d7608d3b4cf33a4d22ecb45ddab63",
+  "original_converter_rva": "0x1d71e0",
+  "original_pugixml_parse_flags": "0x74",
+  "cases": [
+    {
+      "input": "<root/>",
+      "original_parse_succeeded": true,
+      "expected_flattened_lua_table": [
+        "/Attributes=TABLE",
+        "/ChildNodes=TABLE",
+        "/Name=\"root\"",
+        "/Value=\"\""
+      ]
+    },
+    {
+      "input": "<root a='x&amp;y'><arg name='thing'>hello &lt; world</arg><empty/></root>",
+      "original_parse_succeeded": true,
+      "expected_flattened_lua_table": [
+        "/Attributes/a=\"x&y\"",
+        "/ChildNodes/1/Attributes/name=\"thing\"",
+        "/ChildNodes/1/ChildNodes=TABLE",
+        "/ChildNodes/1/Name=\"arg\"",
+        "/ChildNodes/1/Value=\"hello < world\"",
+        "/ChildNodes/2/Attributes=TABLE",
+        "/ChildNodes/2/ChildNodes=TABLE",
+        "/ChildNodes/2/Name=\"empty\"",
+        "/ChildNodes/2/Value=\"\"",
+        "/Name=\"root\"",
+        "/Value=\"\""
+      ]
+    },
+    {
+      "input": "<root> left <b/> right </root>",
+      "original_parse_succeeded": true,
+      "expected_flattened_lua_table": [
+        "/Attributes=TABLE",
+        "/ChildNodes/1/Attributes=TABLE",
+        "/ChildNodes/1/ChildNodes=TABLE",
+        "/ChildNodes/1/Name=\"b\"",
+        "/ChildNodes/1/Value=\"\"",
+        "/Name=\"root\"",
+        "/Value=\" left \""
+      ]
+    },
+    {
+      "input": "<p:root xmlns:p='urn:x' p:a='value'><p:child/></p:root>",
+      "original_parse_succeeded": true,
+      "expected_flattened_lua_table": [
+        "/Attributes/p:a=\"value\"",
+        "/Attributes/xmlns:p=\"urn:x\"",
+        "/ChildNodes/1/Attributes=TABLE",
+        "/ChildNodes/1/ChildNodes=TABLE",
+        "/ChildNodes/1/Name=\"p:child\"",
+        "/ChildNodes/1/Value=\"\"",
+        "/Name=\"p:root\"",
+        "/Value=\"\""
+      ]
+    },
+    {
+      "input": "<a/><b/>",
+      "original_parse_succeeded": true,
+      "expected_flattened_lua_table": [
+        "/Attributes=TABLE",
+        "/ChildNodes=TABLE",
+        "/Name=\"a\"",
+        "/Value=\"\""
+      ]
+    },
+    {
+      "input": "<a>   <![CDATA[  ]]><b/></a>",
+      "original_parse_succeeded": true,
+      "expected_flattened_lua_table": [
+        "/Attributes=TABLE",
+        "/ChildNodes/1/Attributes=TABLE",
+        "/ChildNodes/1/ChildNodes=TABLE",
+        "/ChildNodes/1/Name=\"b\"",
+        "/ChildNodes/1/Value=\"\"",
+        "/Name=\"a\"",
+        "/Value=\"  \""
+      ]
+    },
+    {
+      "input": "<a>&unknown;</a>",
+      "original_parse_succeeded": true,
+      "expected_flattened_lua_table": [
+        "/Attributes=TABLE",
+        "/ChildNodes=TABLE",
+        "/Name=\"a\"",
+        "/Value=\"&unknown;\""
+      ]
+    }
+  ]
+}

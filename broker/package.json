@@ -1,0 +1,8 @@
+{
+  "name": "opencontrol-broker",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": {"node": ">=24"},
+  "scripts": {"test": "node --test server.test.mjs", "start": "node server.mjs"}
+}

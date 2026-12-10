@@ -1,0 +1,11 @@
+﻿AVE-RAA1-B,2.5.3.429171-res
+control4_IPhone.c4i,2.5.3.429171-res
+control4_IPad.c4i,2.5.3.429171-res
+control4_10button_keypad_ip_control4.c4i,2.7.0.502517-res
+control4_10button_keypad.c4i,2.7.0.502517-res
+IOX-B,2.9.1.539509-res
+C4-TSWMC5-EG,2.9.1.539509-res
+C4-TSWMC7-EG,2.9.1.539509-res
+C4-TSMC7-EN-BL,2.9.1.539509-res
+C4-TW7C0-EG,2.9.1.539509-res
+C4-DSC-EN,2.9.1.539509-res

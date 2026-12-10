@@ -1,0 +1,63 @@
+<title><*-command*></title>
+
+<* layout('layout') *>
+
+<style media="screen" type="text/css">
+span.sshout {font-family: monospace;}
+</style>
+
+<script type="text/javascript" src="https://cdn.jsdelivr.net/npm/ansi_up@4.0.4/ansi_up.min.js"></script>
+<script type="text/javascript">
+
+var ansi_up = new AnsiUp;
+
+function logit(msg) {
+    var div=$('#log')
+    var scroll=true;
+    if($(document).scrollTop()!=$(document).height()-$(window).height())
+      scroll=false;
+    
+    if(Array.isArray(msg)) msg=msg.join('');
+    msg = ansi_up.ansi_to_html(msg);
+    
+    $('<span class="sshout"/>').html(msg).appendTo(div);
+    if(scroll)
+      $(document).scrollTop($(document).height()-$(window).height());
+    pruneChildren(div);
+}
+
+var stopSub=null;
+
+control4API.once('connect',function() {
+  subscribe();
+});
+
+function subscribe() {
+  if(typeof(stopSub)=="function") stopSub();
+  stopSub=control4API.subscribe({ path:'/api/v1/sysman/ssh',
+    type:"GET",
+    data:<*-JSON.stringify(query)*>,
+    callback: function(msg,initial) { 
+      logit(msg);
+    }
+  })
+}
+
+function unsubscribe() {
+  if(typeof(stopSub)=="function") stopSub();
+}
+
+</script>
+
+<body>
+  <div>
+  	<p><*-command*></p>
+	<br/>
+  </div>
+
+  <button onclick="unsubscribe();">Unsub</button>
+
+  <button onclick="subscribe();">Sub</button>
+
+  <div id="log" style="word-wrap: break-word;white-space: pre; margin: 5px;"></div>
+</body>

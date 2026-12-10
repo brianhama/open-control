@@ -1,0 +1,12 @@
+[package]
+name = "c4-tls"
+version = "0.1.0"
+edition = "2024"
+publish = false
+
+[dependencies]
+rustls = { version = "=0.23.46", default-features = false, features = ["ring", "std", "tls12"] }
+thiserror = "=2.0.21"
+
+[dev-dependencies]
+rcgen = { version = "=0.14.12", default-features = false, features = ["ring", "pem"] }

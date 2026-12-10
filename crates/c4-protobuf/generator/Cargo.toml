@@ -1,0 +1,12 @@
+[package]
+name = "c4-protobuf-generator"
+version = "0.1.0"
+edition = "2024"
+publish = false
+
+# This maintenance-only generator is intentionally outside the main workspace.
+# Ordinary c4-protobuf builds use checked-in generated sources without protoc.
+[workspace]
+
+[dependencies]
+prost-build = "=0.14.6"

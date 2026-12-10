@@ -1,0 +1,123 @@
+<* layout('layout') *>
+
+
+<style type="text/css">
+
+div.text { 
+  margin: 0; 
+  padding: 0; 
+  padding-bottom: 1.25em; 
+} 
+
+div.text label { 
+  margin: 0; 
+  padding: 0; 
+  display: block; 
+  font-size: 100%; 
+  padding-top: .1em; 
+  padding-right: .25em; 
+  width: 10em; 
+  text-align: right; 
+  float: left; 
+} 
+
+div.text input,
+div.text select, 
+div.text textarea { 
+  margin: 0; 
+  padding: 0; 
+  display: block; 
+  font-size: 100%; 
+} 
+
+input:active, 
+input:focus, 
+input:hover, 
+textarea:active, 
+textarea:focus, 
+textarea:hover { 
+  background-color: lightyellow; 
+  border-color: yellow; 
+} 
+  </style>
+
+
+<script type="text/javascript">
+
+function getLocalJWT() {
+  $("#jwt").text("");
+
+  log("Getting JWT...")
+  control4API.call({ path:'/api/v1/localjwt',
+        type:"POST",
+        data:{
+          "user" : $("#user").val(),
+          "password" : $("#password").val(),
+          "dev" : $("#devMode").is(":checked")
+         },
+        callback: function(msg) { 
+          if(!msg.token) {
+            log(msg)
+            return;
+          }
+
+          $("#jwt").text(msg.token);
+          if($("#devMode").is(":checked"))
+            $("#btnDevModeDisable").show();
+        },
+        error: function(e) {
+          log(e);
+        }
+      })
+}
+
+function disableDeveloperMode() {
+  control4API.call({ path:'/api/v1/developerMode',
+        type:"PUT",
+        data:{"developerMode": false},
+        callback: function(msg) { 
+          log(msg)
+          if(msg.hasOwnProperty("developerMode")) {
+            $("#devMode").prop('checked', msg.developerMode);
+            if(msg.developerMode==false) {
+              $("#btnDevModeDisable").hide();
+            }
+          }
+        },
+        error: function(e) {
+          log(e);
+        }
+      })
+  
+}
+
+control4API.call({ path:'/api/v1/developerMode',
+    type:"GET",
+    callback: function(msg) { 
+      if(msg.developerMode) {
+        $("#devMode").prop('checked', msg.developerMode);
+        $("#btnDevModeDisable").show();
+      }
+    },
+    error: function(e) {
+      log(e);
+    }
+  })
+
+</script>
+
+<body>
+  <div class="text" id="Get JWT">
+  	<p>Get a JWT</p>
+  <br/><label for="user">User</label><input type="text" id="user" name="user" value="root" />
+  <br/><label for="password">Password</label><input type="password" id="password" name="password" />
+  <br/><label for="devMode">Developer Mode</label><input type="checkbox" id="devMode" name="devMode" />
+  <button id="btnDevModeDisable" onclick="disableDeveloperMode();" style="display:none;">Disable</button>
+  <br/><br/><button onclick="getLocalJWT();">Get JWT</button>
+  </div>
+
+  <pre><div id="jwt" style="word-wrap: break-word;"></div></pre>
+
+  <br/><br/>
+  <div id="DebugDiv"></div>
+</body>

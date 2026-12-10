@@ -1,0 +1,128 @@
+<devicedata>
+  <c4id>15</c4id>
+  <copyright>Copyright 2004-2005 Control4 Corporation.  All rights reserved.</copyright>
+  <config />
+  <name>International Inline Dimmer</name>
+  <small>devices_sm/dimmer.gif</small>
+  <large>devices_lg/dimmer.gif</large>
+  <control>light_ip_control4</control>
+  <composer_categories>
+    <category>Lights</category>
+  </composer_categories>
+  <proxy>light</proxy>
+  <search_type>c4:inline_dimmer:LDZ-IL51-B</search_type>
+  <driver>100014</driver>
+  <states />
+  <connections>
+    <connection>
+      <id>5001</id>
+      <facing>6</facing>
+      <connectionname>Light</connectionname>
+      <type>2</type>
+      <consumer>False</consumer>
+      <audiosource>False</audiosource>
+      <videosource>False</videosource>
+      <linelevel>False</linelevel>
+      <classes>
+        <class>
+          <classname>LIGHT</classname>
+        </class>
+      </classes>
+    </connection>
+    <connection>
+      <id>300</id>
+      <facing>6</facing>
+      <connectionname>Top Button Link</connectionname>
+      <type>1</type>
+      <consumer>False</consumer>
+      <audiosource>False</audiosource>
+      <videosource>False</videosource>
+      <linelevel>True</linelevel>
+      <classes>
+        <class>
+          <classname>BUTTON_LINK</classname>
+        </class>
+      </classes>
+    </connection>
+    <connection>
+      <id>301</id>
+      <facing>6</facing>
+      <connectionname>Bottom Button Link</connectionname>
+      <type>1</type>
+      <consumer>False</consumer>
+      <audiosource>False</audiosource>
+      <videosource>False</videosource>
+      <linelevel>True</linelevel>
+      <classes>
+        <class>
+          <classname>BUTTON_LINK</classname>
+        </class>
+      </classes>
+    </connection>
+    <connection>
+      <id>302</id>
+      <facing>6</facing>
+      <connectionname>Toggle Button Link</connectionname>
+      <type>1</type>
+      <consumer>False</consumer>
+      <audiosource>False</audiosource>
+      <videosource>False</videosource>
+      <linelevel>True</linelevel>
+      <classes>
+        <class>
+          <classname>BUTTON_LINK</classname>
+        </class>
+      </classes>
+    </connection>
+    <connection>
+      <id>6001</id>
+      <facing>6</facing>
+      <connectionname>ZIGBEE</connectionname>
+      <type>4</type>
+      <consumer>True</consumer>
+      <audiosource>False</audiosource>
+      <videosource>False</videosource>
+      <linelevel>False</linelevel>
+      <classes>
+        <class>
+          <classname>ZIGBEE</classname>
+        </class>
+      </classes>
+    </connection>
+  </connections>
+  <manufacturer>Control4</manufacturer>
+  <version>3</version>
+  <creator>Control4</creator>
+  <created>5/09/2005 12:30 PM</created>
+  <modified>11/03/2005 12:30 PM</modified>
+  <model>LDZ-IL51-B</model>
+  <front />
+  <back />
+  <top />
+  <bottom />
+  <left />
+  <right />
+  <capabilities>
+    <wireless>True</wireless>
+    <on_off>True</on_off>
+    <set_level>True</set_level>
+    <ramp_level>True</ramp_level>
+    <has_single_led>False</has_single_led>
+    <has_leds>False</has_leds>
+    <has_double_led>False</has_double_led>
+    <can_detach_buttons>False</can_detach_buttons>
+    <can_detach_led>False</can_detach_led>
+    <has_press_events>False</has_press_events>
+    <has_release_events>False</has_release_events>
+    <single_button>False</single_button>
+    <double_button>False</double_button>
+    <do_push>False</do_push>
+    <do_release>False</do_release>
+    <double_tap_top>True</double_tap_top>
+    <double_tap_bottom>True</double_tap_bottom>
+    <triple_tap_top>True</triple_tap_top>
+    <triple_tap_bottom>True</triple_tap_bottom>
+    <supports_broadcast_scenes>True</supports_broadcast_scenes>
+    <reduced_als_support>True</reduced_als_support>
+  </capabilities>
+</devicedata>

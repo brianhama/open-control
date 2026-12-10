@@ -1,0 +1,42 @@
+<* layout('layout') *>
+<h2><*= title *></h2>
+
+<script src="//cdnjs.cloudflare.com/ajax/libs/lodash.js/2.3.0/lodash.js"></script>
+</head>
+
+<body>
+	<input type="text" id="search" />
+	<ul id="results"/>
+
+<script>
+
+
+$(function(){
+
+	var throttledDriverSearch=_.throttle(function() {
+		if($('#search').val().length>2)
+			$.getJSON('/api/v1/driver', {key:$('#search').val()}, function(data){
+				var localDrivers=data.data;
+
+				var list=$('#results');
+				list.empty();
+				$.each(localDrivers,function(key,val) {
+					var localTxt=val.local?"local":"online";
+					list.append($("<li/>").append(
+						val.name 
+						+ " (" 
+							+ val.manufacturer + ", "
+							+ val.filename + ", " 
+							+ localTxt
+						+ ")" ) );
+				})
+			})
+	}, 1000, {leading:true,trailing:true});
+
+	$('#search').on('keyup',throttledDriverSearch);
+
+});
+
+</script>
+
+</body>

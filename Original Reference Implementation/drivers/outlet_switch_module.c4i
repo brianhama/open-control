@@ -1,0 +1,72 @@
+<devicedata>
+	<version>2</version>
+	<combo/>
+	<created>2/9/2013</created>
+	<modified>2/22/2019</modified>
+	<copyright>Copyright 2004-2019 Control4 Corporation.  All rights reserved.</copyright>
+	<manufacturer>Control4</manufacturer>
+	<creator>Control4</creator>
+	<model>LDZ-5S1-W</model>
+	<name>Wireless Outlet Switch V2</name>
+	<small>devices_sm/wireless_outlet.gif</small>
+	<large>devices_lg/wireless_outlet.gif</large>
+	<control>outlet_module_v2</control>
+	<proxy name="Outlet Switch Module">outlet_switch_module</proxy>
+	<composer_categories>
+		<category>Lights</category>
+	</composer_categories>
+	<driver>146dbcdf-ae1d-4d3d-86c6-3a66915d1b7f</driver>
+	<search_types>
+		<type>c4:outlet_switch:loz-5s1-w</type>
+		<type>c4:outlet_switch:loz-5s1b-wh</type>
+	</search_types>
+	<capabilities>
+		<number_of_proxy_lights>2</number_of_proxy_lights>
+		<dimmer>False</dimmer>
+		<uses_zigbee_broadcast>True</uses_zigbee_broadcast>
+	</capabilities>
+	<connections>
+		<connection>
+			<id>6001</id>
+			<facing>6</facing>
+			<connectionname>ZIGBEE</connectionname>
+			<type>4</type>
+			<consumer>True</consumer>
+			<audiosource>False</audiosource>
+			<videosource>False</videosource>
+			<linelevel>False</linelevel>
+			<classes>
+				<class>
+					<classname>ZIGBEE</classname>
+				</class>
+			</classes>
+		</connection>
+
+		<!--
+		This is what a single din rail connection looks like.  They are commented
+		out because they are dynamically added in the code, based on the field
+		number_of_proxy_lights up above.
+		<connection>
+			<id>100</id>
+			<facing>6</facing>
+			<connectionname>Outlet Light</connectionname>
+			<type>1</type>
+			<consumer>False</consumer>
+			<audiosource>False</audiosource>
+			<videosource>False</videosource>
+			<linelevel>False</linelevel>
+			<classes>
+				<class>
+					<autobind>False</autobind>
+					<classname>OUTLET_SWICH_LIGHT</classname>
+				</class>
+				<class>
+					<autobind>False</autobind>
+					<classname>RELAY</classname>
+				</class>
+			</classes>
+			<hidden>False</hidden>
+		</connection>
+		-->
+	</connections>
+</devicedata>

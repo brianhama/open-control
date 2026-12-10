@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<extinct>
+    <agent name="4Store" library="control4_agent_4store"/>
+    <agent name="Intercom Agent" library="control4_agent_intercom"/>
+    <agent name="LDAP" library="control4_agent_ldap"/>
+    <agent name="Lighting Scenes" library="control4_agent_lightingscenes"/>
+    <agent name="SNMP Configuration" library="control4_agent_snmpconfiguration"/>
+    <agent name="Wakeup" library="control4_agent_wakeup"/>
+    <driver name="Control4 DLNA Media Server" library="control4_dlna_media_server" file="control4_dlna_media_server.c4i"/>
+    <driver name="3rd Party SIP Phone" library="sip_phone" file="sip_phone.c4i"/>
+    <driver name="Door Station" library="doorstation_bcm" file="doorstation_bcm.c4i"/>
+    <driver name="Touch Screen - 7&quot;" library="control4_touchscreen_z7" file="control4_touchscreen_z7.c4i"/>
+    <driver name="Touch Screen - 7&quot; Portable" library="control4_touchscreen_z7" file="control4_touchscreen_z7p.c4i"/>
+    <driver name="In-Wall Touch Screen - 10.5&quot;" library="control4_touchscreen_z10" file="control4_touchscreen_z10.c4i"/>
+    <driver name="Wireless Touch Screen - 10.5&quot;" library="control4_touchscreen" file="control4_touchscreen.c4i"/>
+    <driver name="Wireless Touch Screen V2 - 10.5&quot;" library="control4_touchscreen" file="control4_touchscreen_v2.c4i"/>
+    <driver name="InfinityEdge 5&quot; Touch Screen" library="control4_touchscreen_c57" file="control4_touchscreen_c5.c4i"/>
+    <driver name="InfinityEdge 7&quot; Touch Screen" library="control4_touchscreen_c57" file="control4_touchscreen_c7.c4i"/>
+    <driver name="In-Wall 7&quot; Touch Screen V2" library="control4_touchscreen_bcm7" file="control4_touchscreen_bcm7.c4i"/>
+    <driver name="Portable 7&quot; Touch Screen V2" library="control4_touchscreen_bcm7" file="control4_touchscreen_bcm7p.c4i"/>
+    <driver name="Speaker Point" library="control4_speakerpoint" file="control4_speakerpoint.c4i"/>
+    <driver name="Control4 Door Station (Communication Agent)" library="control4_doorstation" file="control4_doorstation.c4i"/>
+    <driver name="In-Wall 7&quot; TS V2 (Communication Agent)" library="uidevice_legacy" file="uidevice_bcm7.c4i"/>
+    <driver name="Portable 7&quot; TS V2 (Communication Agent)" library="uidevice_legacy" file="uidevice_bcm7p.c4i"/>
+    <driver name="InfinityEdge 5&quot; TS (Communication Agent)" library="uidevice_legacy" file="uidevice_c5.c4i"/>
+    <driver name="InfinityEdge 7&quot; TS (Communication Agent)" library="uidevice_legacy" file="uidevice_c7.c4i"/>
+    <driver name="Home Controller HC1000" library="control4_hc1000" file="control4_hc1000.c4i"/>
+    <driver name="Home Controller HC1000v2" library="control4_hc1000" file="control4_hc1000_v2.c4i"/>
+    <driver name="Home Controller HC200" library="control4_hc200" file="control4_hc200.c4i"/>
+    <driver name="Home Controller HC200v2" library="control4_hc200" file="control4_hc200v2.c4i"/>
+    <driver name="Home Controller HC300" library="control4_hc300" file="control4_hc300.c4i"/>
+    <driver name="Home Controller HC300v2" library="control4_hc300" file="control4_hc300v2.c4i"/>
+    <driver name="Home Controller HC500" library="control4_hc500" file="control4_hc500.c4i"/>
+    <driver name="Home Controller HC250" library="control4_hc250" file="control4_hc250.c4i"/>
+</extinct>

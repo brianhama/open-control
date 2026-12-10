@@ -1,0 +1,181 @@
+<* layout('layout') *>
+
+<script type="text/javascript">
+
+$(function(){
+  control4API.call({ path:'/api/v1/drivers/usb',
+    callback: function(msg) { 
+      console.log(msg);
+      dataUSB=msg;
+      $("#dropboxDrivers")
+        .find('option')
+        .remove();
+        
+      _.each(dataUSB, function(val, key) {
+        var filename=val.filepath.split(/\//);
+        filename=filename[filename.length-1];
+        $("#usbDrivers")
+            .append($("<option></option>").attr("value",key).text(filename));
+      })
+    }
+  })
+
+})
+
+var dataDropbox={};  //local json database of properties
+
+var loginWindow;
+var dropbox_token="";     //get from local storage.  If present, show a "logout button";
+var dropboxAppId="dfzp002c20qyka6";
+var dropboxRedirectUrl="https://media-cache-ak0.pinimg.com/236x/c7/bd/48/c7bd4891f3105774798474d7a6a479c5.jpg";
+
+function loginDropbox() {
+  var auth_url="https://www.dropbox.com/1/oauth2/authorize";
+
+  var login_url = auth_url + '?' + 
+      $.param({ client_id: dropboxAppId, redirect_uri: dropboxRedirectUrl, response_type: "token", state: Math.floor(Math.random*10000) });
+
+  loginWindow= window.open(login_url, '_blank', 'location=yes');
+
+  var checkWindow=function() {
+      if(loginWindow && loginWindow.location && loginWindow.location.hash) {
+          var url=loginWindow.location.hash
+          dropbox_token = url.match(/access_token=(.+?)&/)[1];
+          setTimeout(function() { 
+              loginWindow.close();
+              loginWindow=null; },3000);
+          console.log("Got access token: ", dropbox_token);
+          $('#dropbox-logout').show();
+          chooseDropboxFile();
+          return;
+      }
+      if(loginWindow) {
+          setTimeout(checkWindow, 200);
+      }
+  }
+
+  //poll the loginwindow.
+  checkWindow();
+}
+
+function logoutDropbox() {
+
+  if(dropbox_token=="") 
+  {
+    console.log("No token. Can't log out.")
+    return
+  }
+
+  $.ajax({
+          type: "POST",
+          url: "https://api.dropbox.com/1/disable_access_token",
+          headers: {"Authorization": "Bearer "+dropbox_token},
+          dataType: 'json',
+          timeout: 5000,
+          success: function(msg) { 
+            
+          },
+          error: function(errormsg) { 
+            
+          }
+      });
+}
+
+function chooseDropboxFile() {
+  control4API.call({ path:'/api/v1/drivers/dropbox',
+    data:{path:"/control4/drivers", dropbox_token:dropbox_token},
+    callback: function(msg) { 
+      console.log(msg);
+      dataDropbox=msg;
+      $("#dropboxDrivers")
+        .find('option')
+        .remove();
+        
+      _.each(msg, function(val, key) {
+        var filename=val.path.split(/\//);
+        filename=filename[filename.length-1];
+        $("#dropboxDrivers")
+            .append($("<option></option>").attr("value",key).text(filename));
+      })
+    }
+  })
+}
+
+function populateMetaData(msg) {
+  selectedDriver=msg;
+  $("#dName").text(msg.name);
+  $("#dPath").text(msg.path);
+  if(Array.isArray(msg.proxy))
+    $("#dProxy").text(msg.proxy.join(','));
+  $("#dManufacturer").text(msg.manufacturer);
+  $("#dModel").text(msg.model);
+  $("#dControl").text(msg.control);
+
+  $("#driverMetaData").show();
+  console.log(msg);  
+}
+
+var selectedDriver={}
+function getDropboxDriverMetaData() {
+  var selectedIndex=$("#dropboxDrivers option:selected").index();
+  control4API.call({ path:'/api/v1/drivers/dropbox',
+    data:{path:dataDropbox[selectedIndex].path, dropbox_token:dropbox_token},
+    callback: function(msg) { 
+      populateMetaData(msg);
+    }
+  })
+}
+
+
+//usb stuff
+var dataUSB={};  //local json database of properties
+
+function getUsbDriverMetaData() {
+  var selectedIndex=$("#usbDrivers option:selected").index();
+  control4API.call({ path:'/api/v1/drivers/usb?' +$.param({path:dataUSB[selectedIndex].filepath}),
+    callback: function(msg) { 
+      populateMetaData(msg);
+    }
+  })
+}
+
+
+function addDriver() {
+  //get from selected driver.
+
+  control4API.call({path:'/api/v1/drivers/file',
+    type:"POST",
+    data: {"filepath":$('#dPath').text()},
+    callback:function(msg) {
+      if(msg.status)
+        alert(msg.status);
+      else
+        alert(JSON.stringify(msg)); 
+    }
+  });  
+}
+</script>
+
+<label for="usbDrivers">Driver</label> <select name="usbDrivers" id="usbDrivers"></select><input type="button" onclick="getUsbDriverMetaData();" value="Get Metadata"><br/><br/>
+
+<input type="button" onclick="loginDropbox();" value="CheckDropbox"> 
+<input type="button" id="dropbox-logout" onclick="logoutDropbox();" style="display:none;" value="LogoutDropbox"><br/>
+
+<label for="dropboxDrivers">Driver</label> <select name="dropboxDrivers" id="dropboxDrivers"></select><input type="button" onclick="getDropboxDriverMetaData();" value="Get Metadata"><br/>
+
+<div id="driverMetaData" style="display:none">
+<br/>
+Driver Metadata:<br/>
+
+***NOTE USES OLD DROPBOX API - DEPRECATED ***<br/>
+
+<br/>
+Name: <span id="dName"></span><br/>
+Path: <span id="dPath"></span><br/>
+Proxy: <span id="dProxy"></span><br/>
+Manufacturer: <span id="dManufacturer"></span><br/>
+Model: <span id="dModel"></span><br/>
+Control: <span id="dControl"></span><br/>
+
+<input type="button" onclick="addDriver();" value="Add"><br/>
+</div>

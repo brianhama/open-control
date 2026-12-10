@@ -1,0 +1,17 @@
+**
+!Cargo.toml
+!Cargo.lock
+!crates/
+!crates/**
+!docs/
+!docs/evidence/
+!docs/evidence/protobuf/
+!docs/evidence/protobuf/manifest.json
+!tools/
+!tools/build_workers.sh
+!packaging/
+!packaging/docker/
+!packaging/docker/**
+**/target/
+**/__pycache__/
+**/.DS_Store

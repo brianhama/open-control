@@ -1,0 +1,87 @@
+<title>Sysman Memory And Process Info</title>
+
+<* layout('layout') *>
+
+<script type="text/javascript">
+
+function updatePage(msg) {
+  var loadSpan = document.getElementById('loadSpan');
+  loadSpan.innerHTML = msg.load;
+
+  var memTable = document.getElementById('memTable');
+  for (var prop in msg.memory) {
+    if (msg.memory.hasOwnProperty(prop)) {
+      var tdVal = document.getElementById('memVal_' + prop);
+      if (tdVal) {
+        tdVal.innerHTML = msg.memory[prop];
+      } else {
+        var row = memTable.insertRow(-1);
+        var tdName = row.insertCell(0);
+        tdName.innerHTML = prop;
+        tdVal = row.insertCell(1);
+        tdVal.setAttribute('id', 'memVal_' + prop);
+        tdVal.innerHTML = msg.memory[prop];
+      }
+    }
+  }
+
+  var procsTable = document.getElementById('procsTable');
+  for (var i = procsTable.rows.length; i > 1; i--) {
+    procsTable.deleteRow(i - 1);
+  }
+  for (var i = 0; i < msg.procs.length; i++) {
+    var row = procsTable.insertRow(-1);
+    var tdPid = row.insertCell(0);
+    tdPid.innerHTML = msg.procs[i].pid;
+    var tdName = row.insertCell(1);
+    tdName.innerHTML = msg.procs[i].name;
+    var tdRss = row.insertCell(2);
+    tdRss.innerHTML = msg.procs[i].rss;
+    var tdCpu = row.insertCell(3);
+    tdCpu.innerHTML = msg.procs[i].cpu;
+  }
+}
+
+var stopSub=null;
+
+control4API.once('connect',function() {
+  subscribe();
+});
+
+function subscribe() {
+  if(typeof(stopSub)=="function") stopSub();
+  stopSub=control4API.subscribe({ path:'/api/v1/sysman/procpoll',
+    type:"GET",
+    data:<*-JSON.stringify(query)*>,
+    callback: function(msg,initial) { 
+      updatePage(msg);
+    }
+  })
+}
+
+function unsubscribe() {
+  if(typeof(stopSub)=="function") stopSub();
+}
+
+</script>
+
+<body>
+  <div>Load: <span id="loadSpan"/>
+  </div>
+  <br/>
+  <table id="memTable">
+  </table>
+  <br/>
+  <table id="procsTable">
+    <tr>
+      <th>PID</th>
+      <th>Name</th>
+      <th>RSS</th>
+      <th>CPU</th>
+    </tr>
+  </table>
+  <br/>
+  <button onclick="unsubscribe();">Unsub</button>
+
+  <button onclick="subscribe();">Sub</button>
+</body>

@@ -1,0 +1,40 @@
+{
+  "producer": "Python standard-library zlib, independent of the Rust implementation and supplied Control4 binaries",
+  "zlib_compile_version": "1.2.12",
+  "zlib_runtime_version": "1.2.12",
+  "parameters": {
+    "level": -1,
+    "method": 8,
+    "window_bits": -15,
+    "memory_level": 9,
+    "strategy": 0
+  },
+  "cases": [
+    {
+      "name": "empty",
+      "pattern_hex": "",
+      "repeats": 1,
+      "deflate_hex": "0300"
+    },
+    {
+      "name": "greeting",
+      "pattern_hex": "48656c6c6f2c20436f6e74726f6c34210a",
+      "repeats": 1,
+      "deflate_hex": "f348cdc9c9d75170cecf2b29cacf3151e40200"
+    },
+    {
+      "name": "all-bytes",
+      "pattern_hex": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f202122232425262728292a2b2c2d2e2f303132333435363738393a3b3c3d3e3f404142434445464748494a4b4c4d4e4f505152535455565758595a5b5c5d5e5f606162636465666768696a6b6c6d6e6f707172737475767778797a7b7c7d7e7f808182838485868788898a8b8c8d8e8f909192939495969798999a9b9c9d9e9fa0a1a2a3a4a5a6a7a8a9aaabacadaeafb0b1b2b3b4b5b6b7b8b9babbbcbdbebfc0c1c2c3c4c5c6c7c8c9cacbcccdcecfd0d1d2d3d4d5d6d7d8d9dadbdcdddedfe0e1e2e3e4e5e6e7e8e9eaebecedeeeff0f1f2f3f4f5f6f7f8f9fafbfcfdfeff",
+      "repeats": 1,
+      "deflate_hex": "010001fffe000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f202122232425262728292a2b2c2d2e2f303132333435363738393a3b3c3d3e3f404142434445464748494a4b4c4d4e4f505152535455565758595a5b5c5d5e5f606162636465666768696a6b6c6d6e6f707172737475767778797a7b7c7d7e7f808182838485868788898a8b8c8d8e8f909192939495969798999a9b9c9d9e9fa0a1a2a3a4a5a6a7a8a9aaabacadaeafb0b1b2b3b4b5b6b7b8b9babbbcbdbebfc0c1c2c3c4c5c6c7c8c9cacbcccdcecfd0d1d2d3d4d5d6d7d8d9dadbdcdddedfe0e1e2e3e4e5e6e7e8e9eaebecedeeeff0f1f2f3f4f5f6f7f8f9fafbfcfdfeff"
+    },
+    {
+      "name": "expansion",
+      "pattern_hex": "41",
+      "repeats": 65536,
+      "deflate_hex": "edc181000000008020b6fda516a90a0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000006a"
+    }
+  ],
+  "zlib_wrapped_hex": "789cf348cdc9c9d75170cecf2b29cacf3151e4020035080581",
+  "gzip_wrapped_hex": "1f8b0800000000000013f348cdc9c9d75170cecf2b29cacf3151e40200bb6e276a11000000"
+}

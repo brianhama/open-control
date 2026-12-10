@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<directorconfig>
+    <!-- settings
+     | This is a list of settings. A setting may be specified using the
+     | following format:
+     | 
+     | <setting name="{name}" type="{type}">{value}</setting>
+     |
+     |  name: The name of the setting.
+     |  type: The type of the setting. This can be one of the following:
+     |        string | bool | number
+     | value: The value to be assigned to the setting.
+  -->
+  <settings>
+  </settings>
+</directorconfig>
